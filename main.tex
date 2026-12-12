@@ -1,0 +1,1954 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[letterpaper,hmargin=1.12in,top=1.08in,bottom=1.08in,
+            headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem,array,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{25,62,89}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+            bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Lattice packing in three dimensions by sections and tilted layers},
+            pdfauthor={Qian Peng and Peiwei Wu}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Qian Peng and Peiwei Wu}
+\fancyhead[CO]{\small\scshape Lattice packing in three dimensions}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ball}{B^3}
+\newcommand{\bst}{b_*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dens}{\delta_L}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\title{Lattice packing in three dimensions\\by sections and tilted layers}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every centrally symmetric convex body in three dimensions admits a
+lattice packing of density at least $500/(471\sqrt3)>0.61289$;
+combining the same method with Tammela's planar lower bound improves
+this to $0.621$.
+If a layered packing fails in every direction, the second moments of
+parallel sections force a lower bound on central section area in terms
+of support height. A weighted great-circle average contradicts this
+bound. We also prove the sharp lower bound $\pi/\sqrt{18}$ for bodies of
+revolution whose squared radius is concave in squared height, for all
+three-dimensional $\ell_p$ balls, and for their axial analogues. In these
+families equality holds precisely for ellipsoids.
+Finally, arbitrarily small cuts of the ball show that finitely many
+lattice choices with limiting bases cannot attain the ball bound for
+all nearby symmetric bodies of revolution.
+\end{abstract}
+
+\section{Introduction}
+
+How small can the packing density of a convex solid be? Ulam proposed
+that the Euclidean ball is a minimizer for packings by congruent copies
+\cite[p.~135]{Gardner}, \cite{Kallus}. Write $\delta(K)$ for the
+supremal upper density of such packings, $\delta_T(K)$ for translates,
+and $\dens(K)$ for lattice translates. For the unit ball $\ball$ all
+three numbers equal
+\[
+                    \bst=\frac{\pi}{\sqrt{18}}.
+\]
+The lattice value goes back to Gauss \cite{Gauss}, and the unrestricted
+value is the Kepler theorem \cite{Hales}. For centrally symmetric bodies
+one can ask for the ball bound already for $\dens$. Kallus \cite{Kallus}
+proved that every origin-symmetric nonellipsoid sufficiently close to the
+ball has lattice packing density strictly greater than $\bst$. Our first
+result gives a uniform estimate at every distance from the ball.
+
+\begin{theorem}\label{th:global}
+Every centrally symmetric convex body $K\subset\R^3$ admits a lattice
+packing of density at least $500/(471\sqrt3)$, so
+\[
+ \delta(K)\ge\delta_T(K)\ge\dens(K)\ge\frac{500}{471\sqrt3}
+              \in(0.61289,0.61290).
+\]
+\end{theorem}
+
+The proof of Theorem~\ref{th:global} is self-contained and uses only the
+elementary planar lattice bound $\sqrt3/2$. Substituting Tammela's
+classical planar bound \cite{Tammela} into the same directional
+argument strengthens the numerical constant immediately.
+
+\begin{corollary}\label{cor:tammela}
+Assuming Tammela's planar estimate $\dens(C)\ge0.892656\ldots$ for
+centrally symmetric planar convex bodies \cite{Tammela}, every
+centrally symmetric convex body $K\subset\R^3$ admits a lattice packing
+of density at least $0.621$, and hence
+\[
+ \delta(K)\ge\delta_T(K)\ge\dens(K)\ge\frac{621}{1000}=0.621.
+\]
+\end{corollary}
+
+The Minkowski--Hlawka theorem \cite{Hlawka} gives $\zeta(3)/4
+=0.3005\ldots$ in dimension three. A more effective construction in
+this dimension starts with a longest chord and packs the central section
+perpendicular to it. For a planar density guarantee $L$, the final
+estimates of E.~H. Smith \cite{Smith} and Arkadiy Aliev \cite{Aliev}
+are, respectively,
+\begin{equation}\label{eq:old}
+ \frac1{12}+\frac L3+\frac{\sqrt L}{6}
+ \qquad\text{and}\qquad
+ \frac14+\frac L3.
+\end{equation}
+Aliev sharpened the mixed-area estimate between the central section and
+a centrally symmetric hexagon. With Tammela's planar bound
+$L=0.892656\ldots$ \cite{Tammela}, these expressions give
+$0.53835\ldots$ in 2005 and $0.54755\ldots$ in 2022.
+Theorem~\ref{th:global} alone improves them by more than $0.07454$ and
+$0.06534$, respectively; Corollary~\ref{cor:tammela}, using the same
+planar input, improves them by more than $0.08264$ and $0.07344$.
+For instance, substituting $0.892657$ in
+\eqref{eq:old} gives values below $0.538354$ and $0.547553$, while
+$500/(471\sqrt3)>0.612898$ by squaring.
+
+The limitation of \eqref{eq:old} is visible even with the planar
+density of Reinhardt's smoothed octagon, $0.90241\ldots$
+\cite{Reinhardt,Smith}. Substitution in the second expression still
+gives less than $0.551$. For a recent treatment of the planar extremal
+problem see Xue \cite[Theorem~1.1]{Xue}. We use only the elementary
+planar bound $\sqrt3/2$, proved below, and ask what would have to
+happen if \emph{every} choice of the layer
+normal failed. After normalizing the covariance to $I_3/5$, we can
+compare these failures in a common scale. A section whose image covers
+a planar lattice torus must have large area. Its contribution to a
+second moment then forces the central section to be large as well,
+especially in directions of large support height. We average this
+constraint with a positive quadratic weight concentrated towards a
+longest radius. The same covariance identity controls the error in
+this average.
+
+For a second group of results we can use the positions of the holes
+between layers. Write
+\begin{equation}\label{eq:profile}
+ K_f=\{(x,y,z)\in\R^3: |z|\le1,\ x^2+y^2\le f(|z|)^2\}.
+\end{equation}
+A \emph{normalized profile} is a continuous, concave, nonincreasing
+function $f:[0,1]\to[0,1]$ with $f(0)=1$. This normalization fixes
+the equatorial radius and the half-height, allowing a disk at either end.
+
+\begin{theorem}\label{th:profile}
+If $f$ is a normalized profile and $y\mapsto f(\sqrt y)^2$ is concave
+on $[0,1]$, then $\dens(K_f)\ge\bst$. Equality holds if and only if
+$f(z)=\sqrt{1-z^2}$ on $[0,1]$.
+\end{theorem}
+
+\begin{theorem}\label{th:power}
+For $1\le p\le\infty$, let
+\[
+ \begin{aligned}
+ B_p^3&=\{(x,y,z): |x|^p+|y|^p+|z|^p\le1\},\\
+ A_p^3&=\{(x,y,z): (x^2+y^2)^{p/2}+|z|^p\le1\}.
+ \end{aligned}
+\]
+At $p=\infty$ the conditions are $\max(|x|,|y|,|z|)\le1$ and
+$\max(\sqrt{x^2+y^2},|z|)\le1$, respectively. Both bodies have
+lattice packing density at least $\bst$, with strict inequality for
+each when $p\ne2$.
+\end{theorem}
+
+All three lattice bounds hold for invertible affine images. In the
+families of Theorems~\ref{th:profile} and~\ref{th:power} and their
+affine images, equality holds precisely for ellipsoids. Indeed a
+normalized ellipsoid of revolution in \eqref{eq:profile} is the ball,
+and the coordinate symmetries likewise force an ellipsoidal $B_p^3$
+to be the ball.
+
+Jiao, Stillinger and Torquato \cite{Jiao} studied the coordinate balls
+as \emph{superballs}, using exponent $2p$ in their notation, and
+proposed candidate optimal lattices on both sides of the sphere; see
+also Ni, Gantapara, de Graaf, van Roij and Dijkstra \cite{Ni}.
+Dostert and Vallentin \cite{DostertVallentin} proved the existence of
+dense lattice packings for $1\le p\le1.58$ by rigorous interval
+arithmetic, overlapping the range below $p=2$ treated by our cyclic
+bases. Here we establish the comparison with the Euclidean ball across
+the full range $1\le p\le\infty$ by bounding the determinants of
+explicit admissible lattices, including an analytic admissibility and
+density proof for the $\mathbb C_1$-type lattices on $p\ge2$. For the
+axial family Theorem~\ref{th:profile} covers $p\ge2$. Its proof uses
+two elementary layer constructions to constrain the profile, then tilts
+a face-centered cubic lattice so that the contact heights sample the
+remaining intervals.
+
+There is a geometric obstruction to extending such a finite list to all
+profiles. A lattice is \emph{admissible} for a body centered at the
+origin if the only lattice point in its interior is zero. We represent
+a lattice by a matrix whose rows form a basis.
+
+\begin{theorem}\label{th:finite}
+Let $M_1,\ldots,M_N$ be rules assigning nonsingular basis matrices to
+normalized bodies $K_f$ in a neighborhood of $\ball$. Suppose each
+$M_i(K_f)$ has a nonsingular limit as $K_f\to\ball$ in Hausdorff
+distance, after allowing integral unimodular basis changes and rotations
+preserving the axis. Arbitrarily close to $\ball$ there are such bodies
+$K_f$ for which none of the selected lattices is both admissible and of
+packing density at least $\bst$.
+\end{theorem}
+
+The restriction concerns the limits of the selections. Indeed, by
+Kallus's theorem, the nearby bodies used in the proof admit other
+lattices giving a strict improvement. In \secref{sec:examples} we also
+give packings of half-bodies by proper rotations and translations, and
+bounds for four families of outer parallel bodies.
+
+Sections~\ref{sec:basics}--\ref{sec:average} prove
+Theorem~\ref{th:global}. Sections~\ref{sec:square}--\ref{sec:axial}
+give the two sharp comparisons. We prove Theorem~\ref{th:finite} in
+\secref{sec:obstruction}. Appendix~\ref{sec:certificate} specifies
+the finite arithmetic of the proofs. Terminating decimals in
+inequalities and tables denote rational numbers.
+
+\section{Admissible lattices and planar sections}\label{sec:basics}
+
+A convex body is compact, convex and has nonempty interior. We write
+$|K|$ for volume in the ambient space, $|x|$ for Euclidean length,
+and $\det\Lambda$ for the absolute determinant of a basis of a
+full-rank lattice. Packings have disjoint interiors. Upper density is
+the limsup of the occupied volume fraction in balls of radius tending
+to infinity. For a periodic packing it equals the fraction in one
+period cell, since the cells meeting the boundary occupy a vanishing
+fraction of the ball.
+
+Translate the center of a symmetric body $K\subset\R^n$ to zero.
+Convexity and symmetry give
+$\intr K-\intr K=2\intr K=\intr(2K)$. Thus $\Lambda$ is admissible for
+$K$ precisely when the translates of $K$ centered at $2\Lambda$ form a
+packing. Its density is
+\begin{equation}\label{eq:den}
+                    \frac{|K|}{2^n\det\Lambda}.
+\end{equation}
+An invertible linear map scales numerator and denominator by the same
+factor. All the lattice bases below use this admissibility convention.
+
+\subsection{The ball}
+We will need both directions of the lattice comparison for the ball.
+The upper bound has a useful consequence for a cut of the ball. Every
+lattice with determinant below $1/\sqrt2$ must have a vector entering
+the open ball.
+
+\begin{lemma}\label{lem:gauss}
+Every lattice admissible for $\ball$ has determinant at least
+$1/\sqrt2$, and $\dens(\ball)=\bst$.
+\end{lemma}
+\begin{proof}
+The even-sum lattice
+\[
+ D_3=\{n\in\Z^3:n_1+n_2+n_3\equiv0\pmod2\}
+\]
+has index two in $\Z^3$ and minimum length $\sqrt2$. Hence
+$D_3/\sqrt2$, the face-centered cubic lattice with minimum one, has
+determinant $1/\sqrt2$ and gives the stated density.
+
+Conversely, choose a basis $u,v,w$ with its sorted triple of lengths
+lexicographically least. One can minimize successively over vectors
+that extend the preceding choices to a lattice basis, since bounded
+sets contain only finitely many lattice points. Write
+$a=|u|\le b=|v|\le|w|$ and choose a sign so
+$c=\langle u,v\rangle/(ab)\ge0$. Replacing $v$ by $v-u$ yields
+$c\le a/(2b)$. The orthogonal projection of $w$ on the plane of $u,v$
+is at least as close to zero as to any point of $\Z u+\Z v$, by the
+same minimality applied to $w$.
+
+The triangle $0,u,v$ and its half-turn about $(u+v)/2$ tile a
+fundamental parallelogram. Every point of either triangle is within the
+circumradius of some vertex. Indeed, if $x=\sum_i\lambda_i x_i$ in
+barycentric coordinates and the circumcircle has center $o$ and radius
+$R_0$, then $\sum_i\lambda_i|x-x_i|^2=R_0^2-|x-o|^2$.
+The projection therefore has length at most
+$|u-v|/(2\sqrt{1-c^2})$. Taking the squared height of $w$ gives
+\[
+ \begin{aligned}
+ (\det\Lambda)^2
+ &\ge a^2 b^2\left((1-c^2)b^2-\frac{a^2+b^2-2abc}{4}\right)\\
+ &=a^2b^2\left(\frac{b^2}{2}+\frac{b^2-a^2}{4}
+                          +bc(a/2-bc)\right)
+ \ge \frac{a^2 b^4}{2}\ge\frac12.
+ \end{aligned}
+\]
+The last step uses admissibility.
+\end{proof}
+
+\subsection{A planar lattice from two hexagons}
+
+The link between planar critical determinants and hexagons is classical
+\cite{Mahler,Fejes1948,Fejes}. The bound below for symmetric disks is
+the Mahler--Fejes T\'oth bound, extended to double-lattice packings of
+arbitrary convex disks by G.~Kuperberg and W.~Kuperberg \cite{Kuperberg}.
+The proof below is a detailed self-contained version of the classical
+two-hexagon construction of Fejes T\'oth \cite[pp.~546--547]{Fejes1948};
+we include it because we need a single lattice whose determinant
+controls both layer spacing and the area of a torus.
+
+\begin{lemma}\label{lem:plane}
+For every origin-symmetric planar convex body $C_0$ there is an
+admissible lattice of determinant $D$ with
+\begin{equation}\label{eq:L}
+             L=\frac{|C_0|}{4D}\ge L_0=\frac{\sqrt3}{2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First let $C_0$ be strictly convex and orient its plane. Given
+$x\in\partial C_0$, choose a chord with endpoints $y-x,y$ such that
+$\det(x,y)>0$. To see existence and uniqueness, move a line parallel
+to $x$ from zero to the positive supporting line. The chord length is
+even and strictly concave as a function of signed displacement on the
+full interval. Indeed, the intermediate points obtained by interpolating
+corresponding endpoints of two different chords lie in the interior.
+The length thus decreases continuously from $2|x|$ to zero on the
+positive half. This also shows that $F(x)=y$ is continuous, since any
+limit of the endpoints gives the unique required chord and it cannot
+lie on the central line.
+
+Uniqueness gives $F(y)=y-x$ and $F(y-x)=-x$, by using the same three
+pairs of antipodal points. Thus $F^3=-\id$, so $F$ is a circle
+homeomorphism preserving cyclic order. The six points
+$x,y,y-x,-x,-y,x-y$ occur in this order, as is also seen in the
+coordinates of $x,y$. Adjacent vertices form a unimodular basis of
+$\Z x+\Z y$. In a cone spanned by successive vertices $u,v$ every
+lattice point is $mu+nv$ with $m,n$ nonnegative integers. A support
+functional $\ell$ at $u$, normalized by $\ell(u)=1$, satisfies
+$\ell(v)\ge0$ because $u-v\in C_0$. If $m\ge1$, this excludes the
+point from the interior. If $m=0<n$, use a support at $v$. The six
+cones cover the plane, proving admissibility.
+
+Minimize $\det(x,F(x))$ on the boundary and make an
+orientation-preserving linear change taking the first three vertices
+of a minimizing hexagon to
+\[
+ (d,-1/2),\quad(d,1/2),\quad(0,1),\qquad d=\sqrt3/2.
+\]
+The ordering of the determinants is unchanged. Start a second orbit at
+the boundary point $(m,0)$ between the first two vertices. Its next
+two vertices have the form $(q,h),(q-m,h)$. The two orbits alternate
+because $F$ preserves order, and $mh\ge d$ by minimality. Summing
+successive determinants over half the resulting polygon gives its area
+by central symmetry. Consequently
+\[
+ |C_0|\ge m+(dh+q/2)+(dh+(m-q)/2)
+        =\tfrac32m+2dh\ge\tfrac32(m+1/m)\ge3.
+\]
+In these coordinates $D=d$, which proves \eqref{eq:L}.
+
+For general $C_0$, let $C_\eps$ be the unit ball of
+$\|x\|_{C_0}+\eps|x|$, where $\|x\|_{C_0}=\inf\{s>0:x\in sC_0\}$.
+The Euclidean summand makes this ball strictly convex. If $C_0$ lies
+in a disk of radius $R$, then
+\[
+       (1+\eps R)^{-1} C_0\subset C_\eps\subset C_0.
+\]
+In the original coordinates the selected pairs of basis vectors lie
+in $C_0$. Their determinants are at least $|C_\eps|/4$ by
+\eqref{eq:den}. As $\eps\downarrow0$ a subsequence therefore converges
+to an independent pair. If a fixed nonzero integral combination lay
+inside $C_0$ in the limit, the corresponding combinations would lie
+inside $C_\eps$ for all sufficiently small $\eps$ in this subsequence.
+This proves admissibility, and the area and determinant limits give
+\eqref{eq:L}.
+\end{proof}
+
+\subsection{Parallel sections, including the end faces}
+
+\begin{lemma}\label{lem:sections}
+For a convex body in $\R^3$, the square root of the area of a section
+perpendicular to a fixed direction is continuous and concave on the
+closed interval of section heights.
+\end{lemma}
+\begin{proof}
+We recall a planar proof of the Brunn--Minkowski inequality
+\cite{Schneider}. Let $P,Q$ be planar convex bodies of area one with
+vertical slice lengths $p(x),q(y)$. Parameterize their horizontal
+coordinates $x(s),y(s)$ by the area $s$ to the left of the slice.
+The lengths are positive and continuous in the interior of the
+projection intervals, by concavity of interval length. Thus
+$x'(s)=1/p(x(s))$ and $y'(s)=1/q(y(s))$ for $0<s<1$.
+At $(1-\lambda)x(s)+\lambda y(s)$ the set
+$(1-\lambda)P+\lambda Q$ contains an interval of length at least
+$(1-\lambda)p+\lambda q$. The product of this length bound with the
+derivative of the blended coordinate satisfies
+\[
+       \big((1-\lambda)p+\lambda q\big)
+       \left(\frac{1-\lambda}{p}+\frac{\lambda}{q}\right)\ge1
+       \qquad(0\le\lambda\le1).
+\]
+Integration over compact subintervals of $(0,1)$ gives area at least
+one in the limit. For general positive areas apply this argument to
+$P/\sqrt{|P|}$ and $Q/\sqrt{|Q|}$ with weights proportional to
+$(1-\lambda)\sqrt{|P|}$ and $\lambda\sqrt{|Q|}$. It follows that
+\[
+ |(1-\lambda)P+\lambda Q|^{1/2}
+ \ge(1-\lambda)|P|^{1/2}+\lambda |Q|^{1/2}.
+\]
+For a nonempty summand of area zero use any one of its points.
+
+Translate all sections to a common plane. The section at an intermediate
+height contains the corresponding convex combination of the two
+sections. This proves concavity and hence interior continuity. At an
+endpoint, interpolation with a fixed interior section gives the lower
+limit inequality. By compactness, sections approaching that endpoint
+lie eventually in every positive neighborhood of the terminal section.
+The areas of these neighborhoods decrease to its area, giving the
+upper limit inequality even for a terminal face of positive area.
+\end{proof}
+
+\section{What a failed layer construction forces}\label{sec:direction}
+
+Fix an origin-symmetric body $K$. The covariance matrix $\Sigma$ of
+its uniform probability measure is positive definite, since no linear
+functional other than zero vanishes throughout $K$. Apply
+$(5\Sigma)^{-1/2}$ to $K$ and retain the name $K$. We have
+\begin{equation}\label{eq:cov}
+ \frac1{|K|}\int_K xx^{\mathsf T}\dd x=\frac15 I_3,
+ \qquad v=\frac{3|K|}{4\pi}.
+\end{equation}
+This is the covariance of the unit ball. In each direction it prescribes
+the second moment of the parallel sections. It will also eliminate a
+quadratic term in the spherical average.
+
+For a unit vector $u$, let $h=h_K(u)=\max_{x\in K}\langle x,u\rangle$
+and write $C_z=\{y\in u^\perp:y+zu\in K\}$, $A(z)=|C_z|$. Put
+\begin{equation}\label{eq:Y}
+ Y=Y(u)=\frac{A(0)}{\pi v},\qquad X=Yh,\qquad
+ g(s)=\sqrt{\frac{A(s/Y)}{A(0)}}\quad(0\le s\le X).
+\end{equation}
+By symmetry and Lemma~\ref{lem:sections}, $g$ is concave and
+nonincreasing. Fubini's theorem applied to volume and to
+$\langle x,u\rangle^2$ gives
+\begin{equation}\label{eq:moments}
+ g(0)=1,\qquad \int_0^X g(s)^2\dd s=\frac23,\qquad
+ \int_0^X s^2g(s)^2\dd s=\frac{2Y^2}{15}.
+\end{equation}
+The scaling by $Y$ makes the first integral independent of $u$.
+
+Use the rational constants
+\begin{equation}\label{eq:const}
+ \begin{gathered}
+ T=0.942,\quad b=0.5372,\quad r=0.861,\quad U=1.415,\quad
+ C=1.014,\quad H=0.93,\\
+ G(s)=C+0.30(s-H)+0.45(s-H)^2,\qquad
+ G_+(s)=G(\max\{s,H\}).
+ \end{gathered}
+\end{equation}
+
+\begin{proposition}\label{prop:direction}
+Suppose that every admissible lattice for $K$ has packing density
+strictly below $1/(\sqrt3\,T)$. Then in every direction $u$,
+\begin{equation}\label{eq:envelope}
+              r<h_K(u)\le\sqrt2<U,\qquad Y(u)\ge G_+(h_K(u)).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose a lattice $\Lambda_0$ in the central section as in
+Lemma~\ref{lem:plane}, of determinant $D$ and density $L=A(0)/(4D)$.
+Adjoining a generator $\xi+tu$ with $\xi\in u^\perp$ and $t>0$ gives,
+whenever admissible, density
+\begin{equation}\label{eq:layer}
+         \frac{|K|}{8Dt}=\frac{2L}{3Yt}.
+\end{equation}
+Here the zero layer is admissible since a point interior to $K$ in
+the central plane is also interior to $C_0$ in that plane. Taking
+$t=h$ is always possible. The assumed failure therefore implies
+\begin{equation}\label{eq:X}
+                        X>T L/L_0\ge T.
+\end{equation}
+
+\smallskip
+\noindent\emph{Bounds on the support height.}
+Let $j(z)=g(Xz)$ for $0\le z\le1$. Then
+\[
+ \int_0^1 j^2=\frac{2}{3X},\qquad
+ \frac{\int_0^1 z^2j(z)^2\dd z}{\int_0^1 j(z)^2\dd z}
+                    =\frac{1}{5h^2}.
+\]
+Concavity and $j(1)\ge0$ imply that $j(z)/(1-z)$ is nondecreasing
+for $z<1$. Under the probability measure $3(1-z)^2\dd z$, the square
+of this ratio has nonnegative covariance with $z^2$. Indeed, twice the
+covariance is the integral over two independent points of the product
+of the two corresponding differences. Hence the displayed ratio is at
+least $3\int_0^1 z^2(1-z)^2\dd z=1/10$, giving $h\le\sqrt2$.
+
+For the reverse estimate match the mass $\int_0^1 j^2$ by that of
+$\ell(z)^2$ with $\ell(z)=1-(1-a)z$. Such $a\in[0,1]$ exists since
+$1-z\le j(z)\le1$. The concave function $j-\ell$ starts at zero,
+so $j^2-\ell^2$ can change sign only from positive to negative.
+Subtracting the square of a crossing point from the weight $z^2$
+gives $\int z^2j^2\le\int z^2\ell^2$, with equality allowed for identical
+functions. Direct integration gives
+\[
+ 1+a+a^2=2/X<2/T,\qquad
+ h^2\ge\frac{2(1+a+a^2)}{1+3a+6a^2}.
+\]
+Thus $a<0.672$. The last fraction decreases on $[0,1]$ by
+differentiation and exceeds $r^2$ at $0.672$.
+
+\smallskip
+\noindent\emph{The adjacent layer.}
+If $X\ge2T$, then $Y\ge2T/U>G(U)$, proving the assertion.
+For $X<2T$ set
+\[
+                       t=\frac{TL}{Y L_0}.
+\]
+By \eqref{eq:X} and $L\ge L_0$, we have $h/2<t<h$. At this height
+\eqref{eq:layer} would equal $1/(\sqrt3\,T)$. The projection of $C_t$
+onto $u^\perp/\Lambda_0$ has area at most $A(t)$, as one sees by
+translating its pieces into a fundamental cell. If $A(t)<D$, we can
+choose $\xi$ in a missed class. Then $\xi+\Lambda_0$ misses $C_t$,
+and by central inversion the opposite layer misses $C_{-t}$.
+All layers of index at least two in absolute value lie beyond the
+supporting planes. This contradicts the density assumption, so
+\begin{equation}\label{eq:torus}
+             A(t)\ge D,\qquad g(Yt)\ge\frac{1}{2\sqrt L}.
+\end{equation}
+The argument used no symmetry of $C_t$ itself. Interpolating from
+zero to $Yt$ now gives
+\begin{equation}\label{eq:b}
+ g(T)\ge 1-\frac{L_0}{L}\left(1-\frac{1}{2\sqrt L}\right)
+       \ge\frac{1}{2\sqrt{L_0}}>b.
+\end{equation}
+Indeed $L^{-1}-\tfrac12 L^{-3/2}$ decreases for $L\ge L_0$, and
+$12b^4<1$. This is where using the same planar lattice for both
+\eqref{eq:layer} and \eqref{eq:torus} matters.
+
+\smallskip
+\noindent\emph{Moving mass towards the origin.}
+The section at $T$ requires a certain amount of mass on either side.
+To obtain a lower bound on the second moment, we keep the tail as
+small as its chord allows and put the spare mass as close to zero
+as the height bound $g\le1$ permits. Set
+\begin{equation}\label{eq:abcd}
+ c=\frac{1+b+b^2}{3},\qquad w=X-T,\qquad
+ a=\frac{2/3-Tc-wb^2/3}{1-c},\qquad d=T-a.
+\end{equation}
+The chords through $(0,1),(T,b),(X,0)$ lie below $g$, so
+$Tc+wb^2/3\le2/3$ and $a\ge0$. Also $a<T$ since $2/3<T$.
+Define
+\[
+ k(s)=
+ \begin{cases}
+ 1 & 0\le s\le a,\\
+ 1-(1-b)(s-a)/d & a\le s\le T,\\
+ b(X-s)/w & T\le s\le X.
+ \end{cases}
+\]
+Then $\int_0^X k^2=a+dc+wb^2/3=2/3$. We have $g\le k$ on the
+plateau and $g\ge k$ on the tail. On $[a,T]$ the set where
+$g-k\ge0$ is an interval containing $T$, by concavity there.
+For a crossing point $\sigma$ we therefore have
+\[
+ \int_0^X s^2(g^2-k^2)\dd s
+       =\int_0^X(s^2-\sigma^2)(g^2-k^2)\dd s\ge0 .
+\]
+Using \eqref{eq:moments} and integrating the three pieces, we find
+$Y^2\ge P(X)$, where the cubic polynomial $P$ is
+\begin{equation}\label{eq:P}
+ \begin{aligned}
+ P(X)=\frac{15}{2}\bigg[&
+ \frac{a^3}{3}
+ +d\left(a^2c+\frac{ad(1+2b+3b^2)}{6}
+              +\frac{d^2(1+3b+6b^2)}{30}\right)\\
+ &+b^2w\left(\frac{T^2}{3}+\frac{Tw}{6}+\frac{w^2}{30}\right)
+ \bigg].
+ \end{aligned}
+\end{equation}
+
+\smallskip
+\noindent\emph{From the moment to the central area.}
+The polynomial tests in Appendix~\ref{sec:certificate} give
+\begin{align*}
+ &P(T)>C^2,\quad P'(X)>0,\quad 2P(X)-XP'(X)>0
+                                      &&(T\le X\le2T),\\
+ &T<HC,\quad UG(U)<2T,\quad P(sG(s))>G(s)^2
+                                      &&(H\le s\le U).
+\end{align*}
+It follows that $Y>C$, which suffices when $h\le H$. Otherwise
+$hG(h)\in(T,2T)$ since $G$ increases on $[H,U]$.
+If $Y<G(h)$ then $X<hG(h)$, and strict decrease of $P(X)/X^2$ gives
+\[
+ \frac1{h^2}\ge \frac{P(X)}{X^2}>
+       \frac{P(hG(h))}{h^2G(h)^2}>\frac1{h^2}.
+\]
+This proves \eqref{eq:envelope}.
+\end{proof}
+
+\section{A weighted average of central sections}\label{sec:average}
+
+A longest radius forces the support function to be large on two
+opposite caps. The lower bound in \eqref{eq:envelope} is strongest on
+these caps, so we give their normals greater weight. A weight of
+degree two has the advantage that its contribution can be estimated
+using the same normalization that fixed the section moments.
+
+\subsection{The great-circle transform}
+Continue under the hypothesis of Proposition~\ref{prop:direction}.
+Let $\E$ denote integration against uniform probability measure on
+$S^2$, let $\rho(u)=\max\{\lambda:\lambda u\in K\}$ and choose
+$e\in S^2$ with $\rho(e)=R=\max\rho$. The support inequalities give
+$r\le\rho\le R\le\sqrt2<U$. Indeed, the support half-spaces contain
+$r\ball$ and intersect in $K$, by separation. Define
+$P_2(z)=(3z^2-1)/2$ and write $P_2$ also for $u\mapsto P_2(e\cdot u)$.
+Polar integration of volume and of \eqref{eq:cov} gives
+\[
+ \E\rho^3=v,\qquad
+ \frac{4\pi}{5}\E\big[\rho^5 uu^{\mathsf T}\big]=\frac{|K|}{5} I_3.
+\]
+Taking the trace and the quadratic form at $e$ yields
+\begin{equation}\label{eq:spherical}
+       \E\rho^5=v,\qquad \E[\rho^5 P_2]=0 .
+\end{equation}
+In particular $R\ge1$, since otherwise $\E\rho^5<\E\rho^3$.
+
+For a continuous function $\psi$ on the sphere, let $\F\psi(u)$ be
+its average on the great circle in $u^\perp$. Planar polar coordinates
+in $C_0$ give $Y=\F(\rho^2)/v$. The Funk--Radon transform $\F$ is
+self-adjoint for this probability normalization. In fact, choose $u$
+uniformly and then $w$ uniformly on its perpendicular great circle.
+The resulting distribution of ordered orthogonal pairs is unchanged
+by exchanging $u,w$, since the first member in either order is
+uniform and the stabilizer of that member acts transitively on its
+perpendicular circle. Thus
+$\E[\psi\,\F\chi]=\E[\chi\,\F\psi]$. The circle mean of $(e\cdot w)^2$
+is half the squared length of the projection of $e$ onto $u^\perp$.
+It follows that
+\[
+       \F P_2(u)=\frac32\,\frac{1-(e\cdot u)^2}{2}-\frac12
+                =-\frac12 P_2(e\cdot u).
+\]
+With $\kappa=7/4$ put
+\[
+ W(z)=1+\kappa P_2(z)=w_0+w_2 z^2,\qquad
+ w_0=1-\kappa/2=\tfrac18,\qquad w_2=3\kappa/2=\tfrac{21}{8}.
+\]
+This weight is positive with mean one. Using $W=W(e\cdot u)$, we have
+\begin{equation}\label{eq:transform}
+        v\E[WY]=\E\big[(1-\tfrac{\kappa}{2}P_2)\rho^2\big].
+\end{equation}
+
+\subsection{Two interpolation errors}
+
+The constant term of \eqref{eq:transform} admits an upper interpolant
+in the span of $x^3,x^5$, whose integrals agree. For the quadratic
+term we can discard a different interpolant, in the span of $1,x^5$,
+by orthogonality. We compare the two errors pointwise, taking account
+of the most negative value of $P_2$.
+
+\begin{lemma}\label{lem:errors}
+For $1\le R\le U$ and $r\le x\le R$ put
+\begin{equation}\label{eq:errors}
+ \begin{aligned}
+ A_R&=\frac{R^2+rR+r^2-1}{rR(r+R)},\\
+ D(x)&=A_Rx^3-\frac{x^5-x^3}{rR(r+R)}-x^2
+       =\frac{x^2(x-r)(R-x)(x+r+R)}{rR(r+R)},\\
+ J(x)&=x^2-r^2-\frac{R^2-r^2}{R^5-r^5}(x^5-r^5).
+ \end{aligned}
+\end{equation}
+Then $0\le\kappa J(x)/4\le D(x)$.
+\end{lemma}
+\begin{proof}
+The factorization proves $D\ge0$. Concavity of $t^{2/5}$ gives
+$J\ge0$. Both errors vanish at the endpoints. To locate the largest
+ratio in the interior put
+\[
+ u=R/r,\quad z=x/r,\quad S=1+u+u^2+u^3+u^4,\quad
+ \beta=(1+u)/S.
+\]
+After division by $r^2(z-1)(u-z)$ the errors $J,D$ become, respectively,
+\begin{align*}
+ &\beta\big[z^3+(u+1)z^2+(u^2+u+1)z+u^3+u^2+u+1\big]-1,\\
+ &\frac{z^2(z+1+u)}{u(1+u)}.
+\end{align*}
+The first two powers in the numerator give a constant quotient.
+The remaining linear coefficient is positive and the constant term
+is $(u+u^2+u^3)/S$. Each contributes a decreasing function of $z>0$
+to the quotient. Thus the sharp bound for fixed $u$ is the limit
+at $z=1$, namely
+\[
+ \sup_{r<x<R}\frac{J(x)}{D(x)}
+   =\frac{u(u+1)(2u^3+4u^2+6u+3)}{S(u+2)}
+   <\frac4\kappa .
+\]
+The last comparison on $[1,U/r]$ is the fourth polynomial test in
+Table~\ref{tab:signs}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:global}]
+Suppose that every admissible lattice for $K$ has packing density
+strictly below $1/(\sqrt3\,T)$, and use the preceding normalization.
+Since $\E P_2=0$, \eqref{eq:spherical} and \eqref{eq:errors} give
+\[
+ \E\rho^2=A_R v-\E D(\rho),\qquad
+ \E[P_2\rho^2]=\E[P_2 J(\rho)] .
+\]
+Using $P_2\ge-1/2$ in \eqref{eq:transform} and applying
+Lemma~\ref{lem:errors}, we obtain
+\begin{equation}\label{eq:upper}
+      v\E[WY]\le A_Rv-\E D(\rho)+\tfrac{\kappa}{4}\E J(\rho)
+      \le A_R v .
+\end{equation}
+
+On the other hand $\pm Re\in K$, whence $h_K(u)\ge R|e\cdot u|$.
+For uniform $u\in S^2$, $|e\cdot u|$ is uniform on $[0,1]$, by the
+spherical area element. Proposition~\ref{prop:direction}, monotonicity
+of $G_+$ and positivity of $W$ give
+\begin{equation}\label{eq:lower}
+ \begin{aligned}
+ \E[WY]&\ge\int_0^1 W(z)G_+(Rz)\dd z\\
+ &=C+\frac{w_0}{R}\int_H^R (G(s)-C)\dd s
+       +\frac{w_2}{R^3}\int_H^R s^2(G(s)-C)\dd s\\
+ &=:\mathcal A(R).
+ \end{aligned}
+\end{equation}
+Here $H<1\le R$. The fifth polynomial test in Table~\ref{tab:signs}
+gives $\mathcal A(R)>A_R$ for every $1\le R\le U$, contradicting
+\eqref{eq:upper}. Thus $K$ admits a lattice packing of density at least
+$1/(\sqrt3\,T)=500/(471\sqrt3)$.
+The remaining comparisons follow from inclusion of packing classes
+and direct squaring.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tammela}]
+Set $L_1=0.89265$, $d=0.621$ and $S=2L_1/(3d)=5951/6210>T$. Put $K$ in
+isotropic position and suppose that every admissible lattice for $K$ has
+packing density strictly below $d$. In any direction $u$, Tammela's
+estimate \cite{Tammela} provides an admissible planar lattice in the
+central section $C_0$ of density $L>L_1$. Enlarging this planar lattice
+by the factor $\sqrt{L/L_1}>1$ preserves admissibility by central
+symmetry and convexity, and yields an admissible planar lattice
+$\Lambda_1$ of determinant $D_1=A(0)/(4L_1)$ and exact density $L_1$.
+
+Adjoining a layer generator at height $t=h$ gives density $2L_1/(3X)$,
+forcing $X>S>T$. The support-height bounds $r<h\le\sqrt2<U$ and the
+branch $X\ge2T$ therefore hold unchanged. When $S<X<2T$, take layer
+height $t=S/Y$. Since $S<X<2T<2S$, we have $h/2<t<h$, and an admissible
+lattice at height $t$ over $\Lambda_1$ would achieve density
+$2L_1/(3Yt)=d$. The torus-covering argument of
+Proposition~\ref{prop:direction} thus gives $A(t)\ge D_1$, whence
+$g(S)\ge1/(2\sqrt{L_1})$. Concavity of $g$ on $[0,S]$ with $g(0)=1$
+implies
+\[
+ g(T)\ge 1-\frac{T}{S}\left(1-\frac{1}{2\sqrt{L_1}}\right)>b,
+\]
+since $1-S(1-b)/T>0$ and $4L_1(1-S(1-b)/T)^2<1$
+(Appendix~\ref{sec:signs}). Having recovered $X>T$ and $g(T)>b$ in
+every direction, the moment comparison of
+Proposition~\ref{prop:direction} yields \eqref{eq:envelope}, and the
+weighted spherical average above gives the same contradiction.
+\end{proof}
+
+The area test \eqref{eq:torus} loses some geometric information even
+for the ball. With a unit triangular lattice in the central plane,
+$D=\sqrt3/2$ and $A(t)=\pi(1-t^2)$. The infimum of the heights
+certified by $A(t)<D$ is
+$\sqrt{1-\sqrt3/(2\pi)}>\sqrt{2/3}$. Yet at height $\sqrt{2/3}$
+the centroid of a unit equilateral triangle still avoids the open
+section modulo the lattice. The next construction uses this exact
+position.
+
+\section{Concavity in squared height}\label{sec:square}
+
+For the body $K_f$ in \eqref{eq:profile} set
+\begin{equation}\label{eq:M}
+ I=\int_0^1 f(z)^2\dd z,\qquad
+ M=\frac{3\sqrt2}{4}I.
+\end{equation}
+Its volume is $2\pi I$, so a lattice of determinant $M$ gives exactly
+$\bst$ in \eqref{eq:den}. Let
+\[
+ E(z)=f(z)^2-1+z^2,\qquad
+ \eps=\int_0^1 E(z)\dd z=I-\frac23 .
+\]
+Under the hypothesis of Theorem~\ref{th:profile}, $E$ is concave as
+a function of $z^2$. Its values at zero and one are $0$ and $f(1)^2$,
+so $E\ge0$. If $\eps=0$ then $K_f=\ball$, and
+Lemma~\ref{lem:gauss} gives equality.
+
+A notable classical subfamily consists of the affine spherical slabs
+$f(z)=\sqrt{1-\lambda^2z^2}$ ($0<\lambda\le1$), for which $y\mapsto
+f(\sqrt y)^2$ is affine. Chalk \cite{Chalk} determined their exact
+lattice packing density $\frac{\pi}{6}\sqrt{3-\lambda^2}$ (see also
+\cite[Table~1]{BezdekKuperberg}), and the first construction
+\eqref{eq:vertical} below already attains this value across the whole
+slab subfamily. Theorem~\ref{th:profile} extends the sharp comparison
+with the ball to all nonlinear concave squared-radius profiles.
+
+Assume henceforth that $\eps>0$ and that every admissible lattice
+has determinant at least $M$. We first extract two lower bounds on
+$E$. The chords they determine account for more than $98.7\%$ of its
+integral. This leaves little scope for $E$ to be large at other
+prescribed heights.
+
+\subsection{Two necessary contacts}
+
+Consider the basis
+\begin{equation}\label{eq:vertical}
+ (1,0,0),\qquad
+ (1/2,\sqrt{f(1/2)^2-1/4},1/2),\qquad(0,0,1).
+\end{equation}
+The second coordinate of the middle vector is at least $1/\sqrt2$
+since $E(1/2)\ge0$. A coefficient of absolute value at least two on
+this vector forces horizontal radius at least one. A coefficient of
+absolute value one forces radius at least $f(1/2)$ and absolute height
+at least $1/2$. With coefficient zero, a nonzero vector has either
+radius or absolute height at least one. This proves admissibility, so
+\[
+                         f(1/2)^2\ge1/4+M^2 .
+\]
+
+For a second lattice take two planar unit vectors making angle $\pi/3$
+and a third generator at height $t$ with horizontal shift equal to
+one third of their sum. The planar determinant is $\sqrt3/2$ and
+the squared length form is $m^2+mn+n^2$. The shift has distance
+$1/\sqrt3$ from the planar lattice. Indeed after multiplication by
+three, the two coordinates of any representative are both $1$ modulo
+three. The form is then a positive multiple of three and takes the
+value three at $(1,1)$. Hence $1/2\le t<1$ with $f(t)\le1/\sqrt3$
+suffices for admissibility, since higher layers have absolute height
+at least one. The height $t=1$ is always admissible.
+
+It follows that
+\[
+ x=\frac{2M}{\sqrt3}=\sqrt{3/2}\,I\le1,\qquad f(x)^2\ge1/3.
+\]
+In fact $x>\sqrt{2/3}>1/2$, and every height in $[1/2,x)$ has
+determinant below $M$, so $f(t)>1/\sqrt3$ there. Continuity gives the
+claim also when $x=1$. With
+\[
+ q=1+\frac{3\eps}{4}=\frac{1+\sqrt{3/2}\,x}{2},
+\]
+the two comparisons become
+\begin{equation}\label{eq:contactlower}
+ E(1/2)\ge M^2-\tfrac12=\tfrac32 q\eps,\qquad
+ E(x)\ge x^2-\tfrac23=2q\eps.
+\end{equation}
+
+\subsection{A bound at three intermediate heights}
+
+For $0\le a<z<b\le1$ let $\mathcal W(a,z,b)$ be the integral in
+ordinary height of the tent whose graph in squared height joins
+$(a^2,0),(z^2,1),(b^2,0)$. Integrating its two pieces gives
+\begin{equation}\label{eq:tent}
+ \mathcal W(a,z,b)=\frac{(z-a)(2a+z)}{3(a+z)}
+              +\frac{(b-z)(z+2b)}{3(z+b)}
+              \ge\frac{b-a}{3}.
+\end{equation}
+At an endpoint use the one-sided limit, with the vanishing piece
+omitted. Integrate the chords in squared height through the lower
+values $0,3q/2,2q,0$ for $E/\eps$ at $0,1/2,x,1$. This gives
+\begin{equation}\label{eq:F}
+ 1\ge F(x)=q\left[\tfrac32\mathcal W(0,1/2,x)
+                   +2\mathcal W(1/2,x,1)\right].
+\end{equation}
+For $x=1$ the terminal value is $2q$ and only the left piece of the
+second tent is used. Table~\ref{tab:signs} gives $F(x)>0.987$ for
+$0.81649\le x\le1$, and $F(x)>1$ for $0.8287\le x\le1$.
+Since $\sqrt{2/3}>0.81649$ and $\sqrt{3/2}\,(2/3+0.01)>0.8287$,
+we conclude that
+\begin{equation}\label{eq:small}
+       0<\eps<0.01,\qquad 0.81649<x<0.829,\qquad q<1.0075 .
+\end{equation}
+
+Let $L(z)$ be the chordal interpolant used in \eqref{eq:F}. Inserting
+the point $(z^2,E(z)/\eps)$ between two consecutive knots of heights
+$a,b$ increases the integral by
+$\mathcal W(a,z,b)(E(z)/\eps-L(z))$. The refined interpolant still
+lies below $E/\eps$ by concavity. Thus
+\begin{equation}\label{eq:slack}
+       \frac{E(z)}{\eps}\le L(z)+\frac{0.013}{\mathcal W(a,z,b)} .
+\end{equation}
+Using just one tent on the entire interval, with zero lower values
+at the ends, also gives $E(z)\le3\eps$ everywhere by continuity.
+
+For $0.698\le s\le0.706$ the three heights $1/4,s,s+1/4$ lie in
+successive gaps. We claim that
+\begin{equation}\label{eq:heights}
+ E(1/4)<0.46\eps,\qquad E(s)<1.95\eps,\qquad E(s+1/4)<0.90\eps .
+\end{equation}
+In the first gap $L(1/4)=3q/8$. In the second,
+\[
+ L(s)=q\left(\frac32+\frac{s^2-1/4}{2(x^2-1/4)}\right)
+      \le q\left(\frac32+\frac65(s^2-1/4)\right)
+\]
+since $x^2\ge2/3$. In the last gap $L(z)=2q(1-z^2)/(1-x^2)$.
+Here $\mathcal W(x,z,1)\ge4(1-x)/9$, because $2x\ge z$ and
+$z\le1$ make both coefficients of the two lengths in \eqref{eq:tent}
+at least $4/9$. Substituting these bounds into \eqref{eq:slack} gives
+\eqref{eq:heights}. The three rational comparisons are recorded in
+\eqref{eq:threechecks} below.
+
+\subsection{A tilted face-centered cubic lattice}
+
+The excess at the two heights in \eqref{eq:contactlower} can be much
+larger than at the intervening heights. Orient the face-centered cubic
+lattice so that all its
+nonequatorial contacts occur at the three heights just estimated.
+A small displacement can then move the contacts out far enough while
+keeping the determinant strictly below $M$.
+
+Put
+\begin{equation}\label{eq:tilt}
+ \begin{gathered}
+ t=\tfrac14,\qquad s_0=\frac{2\sqrt{22}-1}{12},\qquad
+ A_0=\frac{\sqrt{11}}4,\qquad B_0=\sqrt{\tfrac34-s_0^2},\\
+ (\alpha,\beta,\gamma)=(0.29,0.95,0.72),\qquad
+ A=A_0+\alpha\eps,\quad B=B_0+\beta\eps,\quad s=s_0+\gamma\eps .
+ \end{gathered}
+\end{equation}
+Use the basis
+\begin{equation}\label{eq:tiltbasis}
+          u=(1,0,0),\qquad v=(1/2,A,t),\qquad w=(1/2,-B,s).
+\end{equation}
+At $\eps=0$ the relation $3s_0^2+2ts_0+3t^2=2$ gives
+$A_0 B_0=1/4+ts_0$ by squaring, both sides being positive.
+Thus $v,w$ are then orthogonal unit vectors and each has scalar
+product $1/2$ with $u$. The Gram determinant is $1/2$, and the
+squared length of $mu+nv+kw$ at zero is
+\begin{align}
+ Q&=m^2+n^2+k^2+m(n+k)\label{eq:Q}\\
+  &=(n+m/2)^2+(k+m/2)^2+m^2/2 \notag\\
+  &=(m+(n+k)/2)^2+n^2+k^2-(n+k)^2/4 .\notag
+\end{align}
+The same form is obtained by scaling the rows
+$(1,1,0),(1,0,1),(1,0,-1)$ by $1/\sqrt2$. The unscaled rows have
+even sums and absolute determinant two, so they span $D_3$.
+
+The two completions of squares give
+$\max(|m|,|n|,|k|)\le\sqrt{2Q}$. For $Q\ge2$, the perturbed length
+is at least
+\[
+ \sqrt Q\big(1-\sqrt2(\alpha+\beta+\gamma)\eps\big)
+                        >\sqrt{1+3\eps}.
+\]
+This suffices since every point of $K_f$ has squared norm at most
+$1+3\eps$. For $Q=1$ the coefficient bound leaves only
+$-1,0,1$ in each position. If $m=0$, then $n^2+k^2=1$.
+For $m=-1$ each of $n,k$ is zero or one, and negation accounts
+for $m=1$. The complete list up to sign is
+\[
+                    u,\quad v,\quad w,\quad v-u,\quad w-u,\quad v+w-u.
+\]
+The vector $u$ stays on the equator. For the other five vectors the
+following table gives lower bounds for the increase in squared length
+divided by $\eps$, obtained by dropping nonnegative quadratic terms.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Vectors & Height & Lower bound\\
+\midrule
+$v,\ v-u$ & $t$ & $2A_0\alpha>0.46$\\
+$w,\ w-u$ & $s$ & $2(B_0\beta+s_0\gamma)>1.95$\\
+$v+w-u$ & $t+s$ &
+ $2((t+s_0)\gamma-(A_0-B_0)(\beta-\alpha))>0.90$\\
+\bottomrule
+\end{tabular}
+\end{center}
+As $0.698<s<0.706$, \eqref{eq:heights} puts these vectors outside
+the body. The basis is admissible, whereas
+\begin{equation}\label{eq:dettilt}
+ \begin{aligned}
+ \det\Lambda=As+Bt
+ &=\frac1{\sqrt2}
+     +(A_0\gamma+s_0\alpha+t\beta+\alpha\gamma\eps)\eps\\
+ &<\frac1{\sqrt2}+\frac{3\sqrt2}{4}\eps=M .
+ \end{aligned}
+\end{equation}
+The numerical inequalities follow from the enclosures in
+Appendix~\ref{sec:tiltchecks}. This contradiction proves
+Theorem~\ref{th:profile}. \hfill$\square$
+
+\section{Power balls in three coordinates}\label{sec:power}
+
+Set $t=1/p$, with $t=0$ at infinity, and write
+\[
+         V(t)=\frac{|B_p^3|}{8},\qquad I(t)=\frac{|A_p^3|}{2\pi}.
+\]
+In either family the bodies shrink as $t$ increases. A fixed lattice
+can therefore be tested for admissibility at the left endpoint of an
+interval and for density at the right. Near the ball equality precludes
+this separation of the two tests. There we vary the lattice with $t$
+and use a chord of the logarithm of the volume.
+
+\subsection{Two volume products}
+
+\begin{lemma}\label{lem:products}
+Both $V$ and $I$ are decreasing and log-concave on $[0,1]$, with
+\begin{equation}\label{eq:products}
+ V(t)=\prod_{n=1}^\infty\frac{1+3t/n}{(1+t/n)^3},\qquad
+ I(t)=\prod_{n=1}^\infty\frac{1+3t/n}{(1+t/n)(1+2t/n)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $p<\infty$ and a norm $N$ in dimension $k$, integration over
+sublevel sets gives
+\[
+ \int_{\R^k}e^{-N(x)^p}\dd x
+   =|\{N\le1\}|\int_0^\infty e^{-s}s^{kt}\dd s
+   =|\{N\le1\}|\Gamma(1+kt).
+\]
+Factoring the integral for $B_p^3$ into three line integrals and that
+for $A_p^3$ into a line and a Euclidean plane integral yields
+\[
+ V(t)=\frac{\Gamma(1+t)^3}{\Gamma(1+3t)},\qquad
+ I(t)=\frac{\Gamma(1+t)\Gamma(1+2t)}{\Gamma(1+3t)}.
+\]
+For $s\ge0$, repeated integration by parts after scaling to $[0,1]$
+gives Euler's product limit
+\[
+ \int_0^N x^s(1-x/N)^N\dd x
+    =N^s\frac{N}{N+1+s}\prod_{n=1}^N(1+s/n)^{-1}
+    \longrightarrow \Gamma(1+s).
+\]
+Domination by $x^s e^{-x}$ justifies the limit. The ratios give
+\eqref{eq:products}, also valid at $t=0$ by the volumes of the cube
+and cylinder.
+
+Each factor decreases, as differentiation shows. The logarithmic
+series and their first two derivatives converge uniformly on $[0,1]$,
+by cancellation of the terms of order $1/n$ and comparison with
+$\sum n^{-2}$. In the second derivatives of both logarithms the
+negative terms are $-(t+n/3)^{-2}$. For $\log V$ the positive terms
+are $3(t+n)^{-2}$, and for $\log I$ they are
+$(t+n)^{-2}+(t+n/2)^{-2}$. Group the negative terms in consecutive
+triples. In the group beginning at $n=3k+1$, $k\ge0$, their offsets
+from $t+k$ are $1/3,2/3,1$. The corresponding positive offsets are
+$1,1,1$ for $V$ and $1/2,1,1$ for $I$. Coordinatewise comparison gives
+both assertions of log-concavity.
+\end{proof}
+
+We shall use $V(0)=I(0)=1$, $V(1/2)=\pi/6$, $I(1/2)=2/3$ and
+$V(1)=1/6$. For $1\le p_1\le p_2$, one has
+$\|x\|_{p_1}\ge\|x\|_{p_2}$, as is seen by scaling the first norm to
+one and observing that every coordinate then has magnitude at most
+one. The same argument applies to the pair consisting of the horizontal
+radius and the absolute height. This proves the nesting used above.
+
+For $B_p^3$ the density of an admissible lattice is $V(t)/\det\Lambda$.
+We use $\bar b=0.740481>\bst$ for the strict endpoint comparisons
+specified in Appendix~\ref{sec:powerchecks}.
+
+\subsection{A rank-one adjustment for \texorpdfstring{$0\le t\le1/2$}{0 to 1/2}}
+
+Put $c=2^{-t}$, $\mathbf 1=(1,1,1)$, and consider the lattice
+\begin{equation}\label{eq:rank}
+ c\big(n+r(n_1+n_2+n_3)\mathbf 1\big),\qquad
+ n\in\Z^3,\quad r\ge0 .
+\end{equation}
+Its determinant is $c^3(1+3r)$, by the eigenvalues in the direction
+of $\mathbf 1$ and its perpendicular plane. Writing the generators of
+\eqref{eq:rank} as $v_i=c(e_i+r\mathbf 1)$, replacing them by the
+unimodular basis $v_1-v_2$, $v_1-v_3$, $v_1$, reflecting the last two
+coordinates, and doubling to packing centers yields
+$(2c,2c,0)$, $(2c,0,2c)$, $(2c(1+r),-2cr,-2cr)$, which is the
+$\mathbb C_1$ lattice geometry of Jiao, Stillinger and Torquato
+\cite{Jiao} with parameter $s=cr$. Below we specify explicit choices of
+$r$ and give a direct proof of admissibility and of the density
+comparison across the entire range. If two entries of $n$
+differ by at least two, the corresponding shifted coordinates differ
+by at least $2c$ in absolute value. By convexity their combined
+$p$-norm is at least $2^t c=1$, using half their separation for the
+maximum norm. Otherwise the integral entries have a common weak sign.
+After negation if necessary, a nonzero $n$ dominates a coordinate
+vector. The map in \eqref{eq:rank} has nonnegative entries, so the
+only remaining test is $\|c(1+r,r,r)\|_p\ge1$.
+
+For $0\le t\le2/5$ take $r=c^{-1}-1$. The first coordinate in this
+test is one and the determinant is $c^2(3-2c)$. Put $m=0.633$.
+Since $V(2/5)>m$, log-concavity gives $V(t)\ge m^{5t/2}$. We have
+$(5/2)\log m<-\log2$ and $c\ge2^{-2/5}>3/4$, whence
+\[
+ \frac{\mathrm d}{\mathrm dt}\log\big(c^2(3-2c)\big)
+   =-2\log2+\frac{2c\log2}{3-2c}\ge-\log2 .
+\]
+Thus the ratio of the volume lower bound to the determinant decreases.
+At $2/5$ we have $c<0.758$ and $c^2(3-2c)$ increases with $c\le1$
+in this range. The comparison
+$m>\bar b(0.758)^2(3-2(0.758))$ proves strictness.
+
+For $2/5\le t\le1/2$ put $d=1/2-t$ and
+$r=(1-2d/3)/3$. Since $c^p=1/2$, we need
+$(1+r)^p+2r^p\ge2$. Apply weighted arithmetic-geometric mean to the
+three powers divided by their respective weights $8/9,1/18,1/18$.
+Raising the resulting lower bound to the ninth power shows that it
+suffices to have
+\begin{equation}\label{eq:amgm}
+                (1+r)^8r\ge(2^{32}/9^9)^t .
+\end{equation}
+Indeed the constant before taking the $p$-th root is
+$2^9(8/9)^8(1/18)=2^{32}/9^9$. The logarithm on the left of
+\eqref{eq:amgm} is concave in $t$, and the endpoint comparisons hold,
+with equality at $1/2$.
+
+The volume chord from $2/5$ to $1/2$ and $(6m/\pi)^{15}>16$ give
+\[
+ V(t)\ge V(1/2)(6m/\pi)^{10d}\ge V(1/2)2^{8d/3},\qquad
+ \det\Lambda=2^{-1/2}2^{3d}(1-d/3).
+\]
+Hence the density is at least $\bst$ since $2^{d/3}(1-d/3)\le1$,
+strictly so for $d>0$. Here $2^x\le1+x$ on $[0,1]$ by convexity.
+
+\subsection{Two parity lattices}
+
+On $1/2\le t\le7/12$ use $2^{-t}D_3$. A nonzero even-sum triple
+has either two coordinates of magnitude at least one or a coordinate
+of magnitude at least two. Before scaling its norm is at least $2^t$.
+The density $2^{3t-1}V(t)$ is log-concave, equals $\bst$ at $1/2$
+and exceeds $\bar b$ at $7/12$. This gives strictness for $t>1/2$
+in this interval.
+
+On $7/12\le t\le13/20$ take the body-centered cubic lattice
+\[
+ \Lambda=a\mathcal B,\qquad
+ \mathcal B=\{n\in\Z^3:n_1\equiv n_2\equiv n_3\pmod2\},\qquad
+ a=\max\{3^{-t},1/2\}.
+\]
+This lattice has determinant $4a^3$. Before scaling, nonzero even
+triples have norm at least two and odd triples have norm at least $3^t$.
+The density is the smaller of $3^{3t}V(t)/4$ and $2V(t)$. Each
+function is log-concave and exceeds $\bar b$ at both endpoints.
+
+\subsection{Sixteen cyclic bases}
+
+Write $\cyc(x,y,z)$ for the matrix with rows $(x,y,z),(z,x,y),(y,z,x)$.
+On each interval $j/200\le t\le(j+1)/200$, $130\le j\le145$, take
+$\cyc(a,b,-b)$ with the values in Table~\ref{tab:cyc}. These intervals
+cover $[13/20,73/100]$. A cyclic choice leaves only the single-vector
+and pair tests sensitive to the exponent.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Cyclic bases. The entries $A,B$ denote $100a,10000b$.}
+\label{tab:cyc}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrr@{\qquad}rrr@{\qquad}rrr@{\qquad}rrr@{}}
+\toprule
+$j$ & $A$ & $B$ & $j$ & $A$ & $B$ & $j$ & $A$ & $B$ & $j$ & $A$ & $B$\\
+\midrule
+130 & 54 & 4634 & 134 & 54 & 4471 & 138 & 55 & 4255 & 142 & 55 & 4098 \\
+131 & 54 & 4593 & 135 & 54 & 4430 & 139 & 55 & 4215 & 143 & 55 & 4059 \\
+132 & 54 & 4552 & 136 & 54 & 4390 & 140 & 55 & 4176 & 144 & 55 & 4021 \\
+133 & 54 & 4511 & 137 & 54 & 4350 & 141 & 55 & 4137 & 145 & 55 & 3982 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The determinant is $a(a^2+3b^2)$. If $n\in\Z^3$ is the coefficient
+triple, the squared Euclidean length is
+\begin{equation}\label{eq:cyc}
+     (a^2+3b^2)|n|^2-b^2(n_1+n_2+n_3)^2\ge a^2|n|^2.
+\end{equation}
+Here $a>1/2$ and $p\le2$, so $|n|^2\ge4$ suffices. For $|n|^2=3$,
+equal signs give norm $3^ta\ge1$ since $3^j\ge2^{200}$.
+Mixed signs give squared Euclidean length $3a^2+8b^2>1$, since
+$a^2+3b^2\ge1/2$. For $|n|^2=2$ opposite signs give squared length
+$2(a^2+3b^2)\ge1$. Equal signs give the absolute coordinates
+$a+b,a-b,0$ up to permutation. Thus the outstanding tests for
+$|n|^2=1,2$ are
+\begin{equation}\label{eq:cyctests}
+              a^p+2b^p\ge1,\qquad (a+b)^p+(a-b)^p\ge1.
+\end{equation}
+It suffices to test these at $p=200/j$. The volume comparison at the
+other endpoint is $V((j+1)/200)>\bar b\,a(a^2+3b^2)$. Both the
+vector tests and this comparison hold for all sixteen rows by
+Appendix~\ref{sec:powerchecks}.
+
+\subsection{The octahedral end of the interval}
+
+Minkowski \cite{Minkowski} determined the lattice packing density
+$18/19$ of the regular octahedron. We verify the witness needed here
+directly. Let $M_1=\cyc(3,1,-2)$, with determinant $38$,
+and denote its rows by $v_i$, indexed cyclically. Its integral row
+span contains no nonzero vector of $\ell_1$ norm below six. The full
+residue test for this assertion is
+\begin{equation}\label{eq:residue}
+ \#\left\{y\in\{-5,\ldots,5\}^3:
+ \begin{array}{l}
+       1\le\|y\|_1\le5,\\
+       y\cdot(v_{i+1}\times v_{i+2})\equiv0\pmod{38}
+                        \ \text{for all }i
+ \end{array}\right\}=0 .
+\end{equation}
+Indeed the congruences are precisely Cramer's rule for integral
+coefficients. The count can be obtained by looping over the eleven
+choices of each coordinate and retaining only triples passing all
+four tests. Hence the row lattice divided by six is admissible for
+$B_1^3$ and has determinant $38/6^3=19/108$.
+
+For $73/100\le t\le1$ enlarge this last lattice by $3^{1-t}$.
+Convexity applied to the mean of the three absolute coordinates gives
+$\|x\|_1\le3^{1-t}\|x\|_p$, proving admissibility. The density is
+\[
+                        \frac{108}{19}3^{3t-3}V(t).
+\]
+It is log-concave and exceeds $\bar b$ at both endpoints, taking the
+value $18/19$ at $t=1$. This completes the coordinate case of
+Theorem~\ref{th:power}.
+
+\section{Axial power balls}\label{sec:axial}
+
+For $2\le p<\infty$ the radius of $A_p^3$ is the normalized profile
+$f(z)=(1-z^p)^{1/p}$, by convexity of the planar power ball.
+The squared profile in squared height is $(1-y^{p/2})^{2/p}$.
+Its derivative in the interior is
+\[
+                 -\left(\frac{y^{p/2}}{1-y^{p/2}}\right)^{1-2/p},
+\]
+which is nonincreasing. The limiting cylinder has constant profile.
+Theorem~\ref{th:profile} therefore gives the assertion for
+$0\le t\le1/2$, with equality only at $1/2$.
+
+For $t>1/2$ the squared profile bends in the opposite direction.
+We start with the center of a square as a hole for an adjacent layer.
+Near the cone it is more efficient to take a vertical primitive vector,
+so that two transverse generators can be staggered independently.
+
+\subsection{Square layers}
+
+For $1/2\le t\le3/4$ adjoin to the unit square lattice the generator
+\[
+ (1/2,1/2,\max\{1/2,s(t)\}),\qquad
+ s(t)=(1-2^{-1/(2t)})^t .
+\]
+Every point in an adjacent layer has horizontal radius at least
+$1/\sqrt2$. At height $s(t)$ this is the boundary radius, and all
+layers of index at least two in absolute value have absolute height at
+least one. The determinant is the height of the generator.
+
+The log of this height can be bounded using the tangent to $\log s$.
+Indeed for $g(x)=\log(1-e^{-x})$ and $a=(\log2)/2$ we have
+\[
+ \log s(t)=t g(a/t),\qquad
+ (t g(a/t))''=a^2 g''(a/t)/t^3<0 .
+\]
+The tangent at $1/2$ gives
+\[
+           s(t)\le 2^{-1/2-2(t-1/2)} .
+\]
+The right side is at least $1/2$ throughout the interval. The
+logarithm of $3\sqrt2 I(t)/4$ dominates the logarithm of this
+exponential at both endpoints, by equality at $1/2$ and
+$3\sqrt2 I(3/4)>2$ at $3/4$. Log-concavity gives the determinant
+bound \eqref{eq:M}, strictly for $t>1/2$.
+
+\subsection{Thirty-two staggered bases}
+
+For $j/128\le t\le(j+1)/128$, $96\le j\le127$, use
+\begin{equation}\label{eq:stag}
+       (0,0,1),\qquad (a,0,1/2),\qquad (0,b,1/2-u)
+\end{equation}
+with Table~\ref{tab:axial}. The determinant is $ab$. Since
+$a,b\ge1/2$, a transverse coefficient of magnitude at least two gives
+radius at least one. If both transverse coefficients vanish only the
+vertical generator remains. Otherwise, reducing the height modulo one
+for coefficients in $\{-1,0,1\}$ gives the pairs of squared radius
+and least absolute height
+\begin{equation}\label{eq:pairs}
+         (a^2,1/2),\qquad(b^2,1/2-u),\qquad(a^2+b^2,u).
+\end{equation}
+Indeed the two diagonal choices have heights $u$ or $1-u$ up to sign
+before adding a vertical vector. For each pair $(q,h)$ the left
+endpoint test is $q^{64/j}+h^{128/j}\ge1$. The right endpoint test is
+$4ab<3\sqrt2 I((j+1)/128)$. Appendix~\ref{sec:powerchecks} verifies
+all these inequalities, completing Theorem~\ref{th:power}.
+\hfill$\square$
+
+\begin{table}[htbp]
+\centering\small
+\caption{Staggered bases. The entries $A,B,U$ denote $1000a,1000b,1000u$.}
+\label{tab:axial}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrr@{\quad}rrrr@{\quad}rrrr@{\quad}rrrr@{}}
+\toprule
+$j$ & $A$ & $B$ & $U$ & $j$ & $A$ & $B$ & $U$ &
+$j$ & $A$ & $B$ & $U$ & $j$ & $A$ & $B$ & $U$\\
+\midrule
+96 & 685 & 717 & 36 & 104 & 637 & 718 & 88 & 112 & 590 & 707 & 123 & 120 & 545 & 689 & 148 \\
+97 & 679 & 718 & 44 & 105 & 631 & 717 & 93 & 113 & 585 & 705 & 126 & 121 & 539 & 687 & 150 \\
+98 & 673 & 719 & 51 & 106 & 626 & 716 & 98 & 114 & 579 & 703 & 130 & 122 & 533 & 684 & 153 \\
+99 & 667 & 720 & 58 & 107 & 620 & 715 & 102 & 115 & 573 & 700 & 133 & 123 & 528 & 682 & 156 \\
+100 & 661 & 719 & 65 & 108 & 614 & 713 & 107 & 116 & 567 & 698 & 136 & 124 & 522 & 679 & 158 \\
+101 & 655 & 719 & 71 & 109 & 608 & 712 & 111 & 117 & 562 & 696 & 139 & 125 & 517 & 676 & 160 \\
+102 & 649 & 719 & 77 & 110 & 602 & 710 & 115 & 118 & 556 & 694 & 142 & 126 & 511 & 673 & 162 \\
+103 & 643 & 719 & 83 & 111 & 596 & 708 & 119 & 119 & 550 & 691 & 145 & 127 & 506 & 670 & 165 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Half-bodies, an exceptional profile and rounded solids}
+\label{sec:examples}
+
+\subsection{The double cone and its halves}
+
+The double cone $K_f$ with $f(z)=1-z$ is the axial endpoint $A_1^3$.
+Whitworth \cite{Whitworth} found its critical determinant $\sqrt6/8$,
+the least determinant of any admissible lattice. For the applications
+below we use the simpler rational basis
+\begin{equation}\label{eq:cone}
+          (0,0,1),\qquad(1/2,0,1/2),\qquad(0,2/3,1/3).
+\end{equation}
+In the three cases of \eqref{eq:pairs} the horizontal radius plus
+the least absolute height is exactly one, since
+$\sqrt{1/4+4/9}=5/6$. Thus \eqref{eq:cone} is admissible. Its
+determinant is $1/3$, and the volume $2\pi/3$ gives density $\pi/4$.
+
+For comparison, the triangular lattice with centroid shift from
+\secref{sec:square} works at height $1-1/\sqrt3$.
+The shift has order three modulo the planar lattice, so twice the
+shift has the same distance from that lattice. All layers of index at
+least three in absolute value have absolute height greater than one.
+This packing has density $\pi/[6(\sqrt3-1)]<\bst$.
+
+\begin{corollary}\label{cor:half}
+For every normalized $K_f$ and $K_f^+=K_f\cap\{z\ge0\}$ one has
+$\delta(K_f^+)\ge\dens(K_f)$. In particular the upper halves in
+Theorem~\ref{th:profile} and of the axial balls in
+Theorem~\ref{th:power} admit congruent packings of density at least
+$\bst$. Every solid right circular cone admits a congruent packing of
+density $\pi/4>\bst$ via the rational basis \eqref{eq:cone}, and of
+density at least $\pi\sqrt6/9>0.85503$ via Whitworth's critical lattice
+\cite{Whitworth}.
+\end{corollary}
+\begin{proof}
+The half-turn $(x,y,z)\mapsto(x,-y,-z)$ about a horizontal diameter
+is a proper rotation (see also \cite[Section~7]{BezdekKuperberg}).
+It takes the upper half onto the lower half.
+In each lattice translate of $K_f$ put both copies of the half-body.
+Their interiors are disjoint and their union fills the translate, so
+the density is unchanged. Take the supremum over lattice packings.
+For cones scale the axial and transverse directions independently; this
+scaling commutes with the half-turn, so \eqref{eq:cone} gives density
+$\pi/4$, while Whitworth's critical determinant $\sqrt6/8$ for $A_1^3$
+gives $(2\pi/3)/(8\cdot\sqrt6/8)=\pi\sqrt6/9$.
+\end{proof}
+
+\subsection{A profile for which three fixed constructions fail}
+
+Let $f$ interpolate linearly in ordinary height through
+\begin{equation}\label{eq:adverse}
+           (0,1),\quad (0.50,0.87),\quad (0.71,0.71),\quad
+           (0.82,0.58),\quad (1,0).
+\end{equation}
+Its successive slopes decrease, so this is a normalized profile.
+A linear piece with endpoint values $u,v$ on $[a,b]$ contributes
+$(b-a)(u^2+uv+v^2)/3$ to $I$. Thus
+\[
+                   I=\frac{953141}{1500000},\qquad M<0.674.
+\]
+For unit triangular layers with centroid shift, $f(0.82)>1/\sqrt3$
+forces height above $0.82$ and determinant above $0.82\sqrt3/2$.
+For unit square layers with half-diagonal shift, $f(0.71)>1/\sqrt2$
+forces height above $0.71$. The vertical construction
+\eqref{eq:vertical} has determinant $\sqrt{0.87^2-1/4}$.
+All three determinants exceed $M$.
+
+The tilted basis
+\begin{equation}\label{eq:rescue}
+    (1,0,0),\qquad(1/2,0.792,1/4),\qquad(1/2,-0.543,0.675)
+\end{equation}
+has determinant $13407/20000<M$. For a basis of rows $v_i$ and
+absolute determinant $D$, a point $\sum n_i v_i$ in $[-s,s]^3$
+necessarily satisfies
+\begin{equation}\label{eq:box}
+       |n_i|\le
+       \left\lfloor\frac{s\|v_{i+1}\times v_{i+2}\|_1}{D}\right\rfloor
+\end{equation}
+by Cramer's rule, with indices read cyclically. For \eqref{eq:rescue}
+and $s=1$ these bounds are $(2,1,1)$. Of the $44$ nonzero triples in
+this box, none gives a point $(x,y,z)$ with $|z|<1$ and
+$x^2+y^2<f(|z|)^2$. This complete enumeration proves admissibility
+and a strict improvement over $\bst$.
+
+\subsection{Outer parallel bodies}
+
+A core packing can survive rounding even when some contact directions
+change. An inner ball controls the necessary enlargement of the lattice,
+while an outer ball controls the gain in volume. For polytopal cores,
+this gives a direct use of simple admissible lattices alongside the
+critical-lattice methods of Betke and Henk \cite{BetkeHenk}.
+
+\begin{proposition}\label{prop:round}
+For each core $P$ in Table~\ref{tab:round} and each
+$0\le\eta\le\eta_0$, one has $\dens(P+\eta\ball)>\bst$.
+\end{proposition}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Enclosing radii, witnessed lower bounds $d$ for the cores,
+and rounding radii.}
+\label{tab:round}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Core $P$ & $r$ & $R$ & $d$ & $\eta_0$\\
+\midrule
+Unit octahedron $B_1^3$ & $0.57$ & $1$ & $18/19$ & $0.10$\\
+Double cone $A_1^3$ & $0.70$ & $1$ & $\pi/4$ & $0.04$\\
+Regular icosahedron & $0.93$ & $2$ &
+ $\dfrac{(20/3)(1+1.618)}{32(7/8)^3}$ & $0.05$\\[4pt]
+Rhombic dodecahedron & $0.70$ & $1$ & $1$ & $0.20$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+If $r\ball\subset P\subset R\ball$, convexity gives
+\[
+        (1+\eta/R)P\subset P+\eta\ball\subset(1+\eta/r)P.
+\]
+Enlarging an admissible lattice for $P$ by $1+\eta/r$ therefore gives
+\begin{equation}\label{eq:round}
+   \dens(P+\eta\ball)\ge d
+                  \left(\frac{1+\eta/R}{1+\eta/r}\right)^3 .
+\end{equation}
+The right side decreases with $\eta$ and exceeds $\bst$ at all four
+right endpoints by Appendix~\ref{sec:examplechecks}. It remains to
+justify the core data. For the first two rows the inclusions follow
+from $\|x\|_2\le\|x\|_1\le\sqrt{k}\|x\|_2$ in $k=3,2$ variables,
+respectively, and the packings were given above.
+
+Let $\phi=(1+\sqrt5)/2$. Take the regular icosahedron with vertices
+the cyclic permutations of $(0,\pm1,\pm\phi)$ with independent signs.
+By averaging pairs it contains $\phi B_1^3$, and it lies in
+$\sqrt{2+\phi}\,\ball$. Its vertices satisfy
+$\|x\|_\infty\le\phi$ and $\|x\|_1\le1+\phi$, hence so does the
+whole body. Put $s=7/8$. The lattice $s\mathcal B$ of determinant
+$4s^3$ is admissible since a nonzero even triple after scaling has
+maximum norm at least $2s>\phi$ and an odd triple has absolute sum
+at least $3s>1+\phi$.
+
+For a volume lower bound use the eight supporting triangles with
+normals $(\pm1,\pm1,\pm1)$ and the twelve with normals the cyclic
+permutations of $(0,\pm\phi,\pm1/\phi)$. Substitution using
+$\phi^2=1+\phi$ gives support value $1+\phi$ in every case. For
+$(1,1,1)$ the vertices are the three cyclic permutations of
+$(0,1,\phi)$. For $(0,\phi,1/\phi)$ they are $(0,1,\phi)$ and
+$(\pm1,\phi,0)$. Each triple has absolute determinant $2(1+\phi)$.
+The pyramids from the origin have disjoint interiors, as each ray
+from the origin meets the boundary once and the triangular relative
+interiors are in distinct supporting faces. Thus the volume is at least
+$20(1+\phi)/3$. Using $\phi>1.618$ gives the third row.
+
+The rhombic dodecahedron is given by $|x_i|+|x_j|\le1$ for $i\ne j$.
+It contains $\ball/\sqrt2$. Its intersection with
+$x\ge y\ge z\ge0$ is the simplex cut out by these order inequalities
+and $x+y\le1$, with vertices
+\[
+        0,\quad (1,0,0),\quad (1/2,1/2,0),\quad (1/2,1/2,1/2).
+\]
+Hence the outer radius is one, and the $48$ chambers have total volume
+$48(1/4)/6=2$. Each nonzero vector of $D_3$ has a pair of absolute
+coordinates summing to at least two. The lattice $D_3/2$ is therefore
+admissible and has determinant $1/4$, giving density one.
+\end{proof}
+
+\section{A latitude missed by finitely many limits}\label{sec:obstruction}
+
+Cutting the ball away from a finite set of contact latitudes reduces
+the determinant allowed at density $\bst$. A lattice meeting this new
+requirement must acquire a vector shorter than one. The cut must
+accommodate that vector, so its limiting latitude cannot be among the
+ones we preserved.
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+For each rule choose representatives with the stated limit, of the
+form $U_i(K)M_i(K)O_i(K)$ with $U_i(K)\in\GL_3(\Z)$ and $O_i(K)$
+an axis-preserving rotation. These operations preserve admissibility
+and determinant for $K_f$. Let $\Lambda_i$ denote the lattice of the
+limiting basis. The set
+\[
+   S=\bigcup_{i=1}^N\{|v_3|:v\in\Lambda_i,\ |v|=1\}
+\]
+is finite by discreteness. Choose $q\in(0,1)\setminus S$. For small
+$\eta>0$ set
+\begin{equation}\label{eq:cut}
+ K_\eta=\ball\cap
+ \left\{(x,y,z):\sqrt{1-q^2}\sqrt{x^2+y^2}+q|z|\le1-\eta\right\}.
+\end{equation}
+This is a centrally symmetric convex body of revolution containing
+$(1-\eta)\ball$ by Cauchy--Schwarz. For
+$\eta<1-\max(q,\sqrt{1-q^2})$ it retains both the equatorial unit
+disk and the axial tips. Its profile is the minimum of
+$\sqrt{1-z^2}$ and $(1-\eta-qz)/\sqrt{1-q^2}$ on $[0,1]$, hence
+normalized. In particular $K_\eta$ tends to $\ball$ in Hausdorff
+distance. The cut removes positive volume since its left side is
+one in unit directions of absolute height $q$. On the unit sphere
+these are exactly the equality directions at $\eta=0$.
+
+If successful choices existed along a sequence $\eta\downarrow0$,
+pass to a subsequence with a fixed rule and denote its representative
+basis by $M_\eta$. We would have
+\[
+       |\det M_\eta|\le\frac{|K_\eta|}{8\bst}<\frac1{\sqrt2}.
+\]
+Lemma~\ref{lem:gauss} gives a nonzero integral row $n_\eta$ with
+$|n_\eta M_\eta|<1$. The inverse matrices are uniformly bounded by
+nonsingularity of the limit, so a subsequence has constant $n_\eta=n$.
+Admissibility implies $|n M_\eta|\ge1-\eta$. The limit is therefore a
+unit vector of the limiting lattice, of absolute height in $S$.
+At that vector the inequality in \eqref{eq:cut} is strict for
+$\eta=0$. It stays strict at $nM_\eta$ for all sufficiently small
+$\eta$ in the sequence. Together with $|nM_\eta|<1$ this puts the
+vector in $\intr K_\eta$, a contradiction.
+\end{proof}
+
+\appendix
+\section{Finite arithmetic}\label{sec:certificate}
+
+We give the arithmetic specification so the comparisons can be
+reproduced from the formulas and tables alone. The accompanying
+program uses integers and rational numbers. Its inputs are the
+inequalities after the geometric reductions. In particular, the
+single-crossing arguments, spherical identities, log-concavity and
+reductions from infinitely many vectors to finite tests are proved
+in the preceding sections.
+
+\subsection{Polynomial signs}\label{sec:signs}
+
+For a polynomial $p$ on $[l,h]$ divide the interval into $N$ equal
+closed pieces. For $i=0,\ldots,N-1$ form
+\[
+ p\left(l+\frac{h-l}{N}(i+t)\right)=\sum_{j=0}^n a_j t^j,
+ \qquad
+ B_k=\sum_{j=0}^k a_j\,\frac{\binom{k}{j}}{\binom{n}{j}}
+             \quad(0\le k\le n).
+\]
+The test is $B_k>0$ for every $k$. To see why it suffices, expand
+$t^j(t+(1-t))^{n-j}$ by the binomial theorem to obtain
+\[
+ t^j=\sum_{k=j}^n
+       \frac{\binom{k}{j}}{\binom{n}{j}}\binom{n}{k}t^k(1-t)^{n-k}.
+\]
+Thus the $B_k$ are coefficients in the Bernstein basis, whose elements
+are nonnegative on $[0,1]$ and sum to one. Table~\ref{tab:signs} gives
+the degree parameter $n$ for each test. The third row uses the
+degree-twelve basis for a polynomial of degree nine.
+
+For the fourth row put $S(u)=1+u+u^2+u^3+u^4$ and
+\[
+ B_{\rm ang}(u)=4S(u)(u+2)-\kappa u(u+1)(2u^3+4u^2+6u+3).
+\]
+For the fifth row take polynomial antiderivatives $f_0,g_0$ of
+$G(s)-C$ and $s^2(G(s)-C)$, respectively, with zero constant terms.
+Set
+\begin{align*}
+ N_0(R)&=CR^3+w_0R^2(f_0(R)-f_0(H))+w_2(g_0(R)-g_0(H)),\\
+ B_{\rm cap}(R)&=rR(R+r)N_0(R)-R^3(R^2+rR+r^2-1).
+\end{align*}
+Since $N_0(R)=R^3\mathcal A(R)$, the latter polynomial is
+$R^3rR(R+r)(\mathcal A(R)-A_R)$. For the final two rows let
+$F_0$ be \eqref{eq:F} with $q$ replaced by $(1+1.22474x)/2$ and put
+$D_0(x)=3(x+1/2)(x+1)$. Explicitly, for $a=1/2$,
+\begin{align*}
+ W_1&=aD_0/3+(x-a)(a+2x)(x+1),\\
+ W_2&=(x-a)(2a+x)(x+1)+(1-x)(x+2)(a+x),\\
+ D_0F_0&=\tfrac12(1+1.22474x)(\tfrac32 W_1+2 W_2).
+\end{align*}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Bernstein tests. The last columns count all coefficients and
+those at most zero.}
+\label{tab:signs}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Polynomial & Interval & $n$ & $N$ & Total & $\le0$\\
+\midrule
+$P'(x)$ & $[T,2T]$ & 2 & 1 & 3 & 0\\
+$2P(x)-xP'(x)$ & $[T,2T]$ & 3 & 1 & 4 & 0\\
+$P(xG(x))-G(x)^2$ & $[H,U]$ & 12 & 4 & 52 & 0\\
+$B_{\rm ang}(u)$ & $[1,U/r]$ & 5 & 8 & 48 & 0\\
+$B_{\rm cap}(R)$ & $[1,U]$ & 7 & 16 & 128 & 0\\
+$D_0(x)(F_0(x)-0.987)$ & $[0.81649,1]$ & 4 & 1 & 5 & 0\\
+$D_0(x)(F_0(x)-1)$ & $[0.8287,1]$ & 4 & 1 & 5 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The remaining scalar checks in \secref{sec:direction} and
+Corollary~\ref{cor:tammela}, with $a_*=0.672$, $L_1=0.89265$,
+$d=0.621$ and $S=2L_1/(3d)=5951/6210$, are
+\begin{gather*}
+ 3T^2(0.61289)^2<1<3T^2(0.61290)^2,\qquad
+ b>1/2,\qquad12b^4<1,\qquad U^2>2,\\
+ T(1+a_*+a_*^2)>2,\qquad
+ 2(1+a_*+a_*^2)>r^2(1+3a_*+6a_*^2),\\
+ P(T)>C^2,\qquad T<CH,\qquad UG(U)<2T,\\
+ S>T,\qquad 1-\frac{S(1-b)}{T}>0,\qquad
+ 4L_1\left(1-\frac{S(1-b)}{T}\right)^2<1 .
+\end{gather*}
+As an independent check of \eqref{eq:P}, take $w=i/8$ for
+$i=0,1,2,3$, with $a,d$ from \eqref{eq:abcd}. Check $0<a<T$.
+For the three triples
+\[
+ (s,d',\psi)=(0,a,1),\quad(a,d,1-(1-b)t),\quad (T,w,b(1-t))
+\]
+sum $d'\int_0^1\psi^2\dd t$ and
+$d'\int_0^1(s+d't)^2\psi^2\dd t$. The sums are $2/3$ and
+$2P(T+w)/15$. Four nodes determine a cubic, including the limiting
+case $w=0$. At $R=1+i/15$ for $0\le i\le6$, direct integration gives
+\[
+ R^3\left[C+\int_{H/R}^1 (w_0+w_2z^2)(G(Rz)-C)\dd z\right]=N_0(R).
+\]
+At each of these radii the program also compares coefficients in the
+factorization of $D$ in \eqref{eq:errors} and in the formula for the
+quotient of $J$ in Lemma~\ref{lem:errors} after clearing its denominator.
+
+\subsection{Rational enclosures}\label{sec:constants}
+
+For $x\ge0$ rational write $x=a/b'$ with positive denominator.
+Use the lower and upper bounds for $\sqrt x$ given by
+\[
+  s_-(x)=\frac{k}{10^{15}},\qquad
+  s_+(x)=\frac{k+1}{10^{15}},\qquad
+  k=\left\lfloor\sqrt{\left\lfloor10^{30}a/b'\right\rfloor}\right\rfloor .
+\]
+Integer squaring verifies $k^2\le10^{30}x<(k+1)^2$.
+
+To enclose $\pi$, put
+\[
+ S_N(q)=\sum_{i=0}^{N-1}\frac{(-1)^i}{(2i+1)q^{2i+1}} .
+\]
+Integrating the finite geometric expansion of $1/(1+x^2)$ gives
+alternating lower and upper bounds for $\arctan(1/q)$. If
+$\theta=\arctan(1/5)$, the double-angle formula gives
+$\tan(2\theta)=5/12$ and $\tan(4\theta)=120/119$. Since
+$0<2\theta<\pi/4$, the angle $4\theta-\arctan(1/239)$ is in the
+first quadrant and has tangent one. Machin's identity therefore gives
+\begin{align*}
+ \pi_-:=3.1415926535&<16S_{12}(5)-4S_5(239)<\pi\\
+ &<16S_{13}(5)-4S_4(239)<3.1415926536=:\pi_+ .
+\end{align*}
+The tests $0.7404804896\,s_+(18)<\pi_-$ and
+$\pi_+<0.7404804898\,s_-(18)<\bar b\,s_-(18)$ yield
+\[
+               0.7404804896<\bst<0.7404804898<\bar b .
+\]
+
+\subsection{Tents and perturbation}\label{sec:tiltchecks}
+
+The endpoint checks used in \eqref{eq:F}--\eqref{eq:small} are
+\[
+ 1.22474^2<3/2,\qquad 0.81649^2<2/3,\qquad
+ 0.8287^2<\tfrac32(203/300)^2<0.829^2 .
+\]
+For $q_*=403/400$ and $\sigma=13/1000$, the three upper estimates
+from \eqref{eq:slack} are
+\begin{equation}\label{eq:threechecks}
+ \begin{aligned}
+ q_*(3/8)+6\sigma &<0.46,\\
+ q_*\big[\tfrac32+\tfrac65(0.706^2-\tfrac14)\big]
+             +3\sigma/0.316 &<1.95,\\
+ 2q_*\frac{1-0.948^2}{1-0.829^2}+\frac{9\sigma}{4(0.171)} &<0.90.
+ \end{aligned}
+\end{equation}
+For \eqref{eq:tilt} take $A_\pm=s_\pm(11/16)$,
+$s_0^\pm=(2s_\pm(22)-1)/12$ and
+$B_\pm=s_\pm(3/4-(s_0^\mp)^2)$. These satisfy
+\begin{gather*}
+ 0.829<A_-<A_+<0.830,\qquad 0.512<B_-<B_+<0.513,\\
+ 0.698<s_0^-<s_0^+<0.6988,\qquad s_0^++0.01\gamma<0.706.
+\end{gather*}
+With $0<\alpha<\beta\le1$ and $0<\gamma\le1$ as in \eqref{eq:tilt},
+the tests for the contacts, determinant and remaining vectors are
+\begin{align*}
+ 2(0.829)\alpha&>0.46,\\
+ 2(0.512\beta+0.698\gamma)&>1.95,\\
+ 2(0.948\gamma-0.318(\beta-\alpha))&>0.90,\\
+ 0.830\gamma+0.699\alpha+\beta/4+0.01\alpha\gamma&<3s_-(2)/4,\\
+ 2\big(1-0.01s_+(2)(\alpha+\beta+\gamma)\big)^2&>1.03 .
+\end{align*}
+The factor being squared in the last line is positive. The program
+also evaluates \eqref{eq:Q} on $\{-2,\ldots,2\}^3$, checks
+$2Q\ge\max(m^2,n^2,k^2)$ there, and compares the set $Q=1$ with
+the twelve signed contacts in \secref{sec:square}.
+
+\subsection{Products and tests for the power families}\label{sec:powerchecks}
+
+For a rational $t=a/b'$ put $j=nb'$ in the $n$th factor of
+\eqref{eq:products}. The two factors are
+\[
+ \frac{j^2(j+3a)}{(j+a)^3},\qquad
+ \frac{j(j+3a)}{(j+a)(j+2a)}.
+\]
+Form their respective products for $1\le n\le256$. Multiply the
+products by $1-3t^2/256$ and $1-2t^2/256$, respectively, then round
+each down to a multiple of $10^{-10}$. Denote the results by
+$V_-(t),I_-(t)$. Indeed, with $x=t/n$, the deficits of the factors
+from one satisfy
+\[
+       \frac{3x^2+x^3}{(1+x)^3}\le3x^2,\qquad
+       \frac{2x^2}{(1+x)(1+2x)}\le2x^2 .
+\]
+The tail bounds follow from $\prod(1-a_i)\ge1-\sum a_i$ for
+$0\le a_i\le1$ and $\sum_{n>N}n^{-2}\le1/N$.
+Thus $V_-\le V$ and $I_-\le I$. The following strict floors are
+included as intermediate checks.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$t$ & $2/5$ & $7/12$ & $13/20$ & $73/100$ & $3/4$\\
+\midrule
+Quantity & $V_-$ & $V_-$ & $V_-$ & $V_-$ & $I_-$\\
+Lower bound & $0.633$ & $0.4408$ & $0.3816$ & $0.3188$ & $0.479$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the rank-one bases write $m=0.633$, $c_*=0.758$. The scalar tests
+are
+\begin{gather*}
+ 4m^5<1,\qquad c_*^5>1/4,\qquad
+ m>\bar b\,c_*^2(3-2c_*),\qquad (6m)^{15}>16\pi_+^{15},\\
+ ((1+r)^8r)^b\ge(2^{32}/9^9)^a,\qquad
+ t=a/b\in\{2/5,1/2\},\qquad r=(1-2(1/2-t)/3)/3 .
+\end{gather*}
+Here and below rational exponents are reduced before clearing
+denominators. With $v_1=V_-(7/12)$, $v_2=V_-(13/20)$ and
+$v_3=V_-(73/100)$ the remaining endpoint checks are
+\begin{align*}
+ 8v_1^4&>\bar b^4,& 2\min(v_1,v_2)&>\bar b,\\
+ 3^7v_1^4&>(4\bar b)^4,& 3^{39}v_2^{20}&>(4\bar b)^{20},\\
+ (108v_3)^{100}&>3^{81}(19\bar b)^{100},&18/19&>\bar b,\\
+ 3s_-(2)I_-(3/4)&>2. &&
+\end{align*}
+For \eqref{eq:residue} the cross products in order are
+$(11,7,1),(1,11,7),(7,1,11)$.
+
+For $0\le x\le1$ and $p=m/n>0$ define $[x]_p=k/10^{10}$, where
+\[
+ k^n\le\left\lfloor10^{10n}x^m\right\rfloor<(k+1)^n .
+\]
+One obtains $k$ by integer bisection with initial bounds $0,10^{10}+1$.
+In particular $[x]_p\le x^p$. Use the following tests on every row.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In Table~\ref{tab:cyc} check $1/2<a<1$, $0<b<a$,
+$a+b<1.1$, $a^2+3b^2\ge1/2$ and $3^j\ge2^{200}$. For $p=200/j$
+check
+\[
+ [a]_p+2[b]_p\ge1,\qquad
+ a+b\ge1\quad\text{or}\quad [a+b]_p+[a-b]_p\ge1 .
+\]
+Only evaluate the last sum for $a+b<1$. Check also
+\[
+ \det\cyc(a,b,-b)=a(a^2+3b^2),\qquad
+ V_-((j+1)/200)>\bar b\,a(a^2+3b^2).
+\]
+All $16$ indices $130\le j\le145$ pass.
+
+\item In Table~\ref{tab:axial} check $1/2\le a,b\le1$ and
+$0\le u\le1/2$. For each $(q,h)$ of \eqref{eq:pairs} with $q<1$,
+check
+\[
+           [q]_{64/j}+[h]_{128/j}\ge1 .
+\]
+If $q\ge1$ the radial term suffices. The determinant test is
+$4ab<3s_-(2)I_-((j+1)/128)$. All $32$ indices $96\le j\le127$ pass.
+\end{enumerate}
+
+\subsection{The examples}\label{sec:examplechecks}
+
+For a piecewise linear profile check the initial point $(0,1)$,
+terminal height one, strictly increasing heights, nonnegative radii
+and nonincreasing slopes starting with a slope at most zero. With
+successive data $(a,u),(b,v)$ use the radius
+$u+(z-a)(v-u)/(b-a)$ for $a\le z\le b$, and add
+$(b-a)(u^2+uv+v^2)/3$ to the integral. For both \eqref{eq:cone} and
+\eqref{eq:rescue}, take $s=1$ in \eqref{eq:box} and use the strict
+interior test in \secref{sec:examples}. The respective coefficient
+bounds are $(2,2,1)$ and $(2,1,1)$, with zero interior hits off the
+origin. The determinants are $1/3$ and $13407/20000$, each satisfying
+$4D<3s_-(2)I$ with its own integral $I$. The comparison for triangular
+layers on the cone follows from $6(s_-(3)-1)>s_+(18)$.
+For \eqref{eq:adverse} put
+$M_+=3s_+(2)(953141/1500000)/4$. The tests for the three fixed choices
+are
+\begin{gather*}
+ M_+<0.674,\qquad 0.58^2>1/3,\qquad 0.71^2>1/2,\\
+ 0.82s_-(3)>2M_+,\qquad 0.87^2-1/4>M_+^2 .
+\end{gather*}
+
+For the first, second and fourth core inclusions use
+$0.57s_+(3)<1$ and $0.70s_+(2)<1$. For the icosahedron set
+$\phi_-=1.618$, $\phi_+=1.619$ and $s=7/8$. Check
+\begin{gather*}
+ \phi_-^2<1+\phi_-,\quad\phi_+^2>1+\phi_+,\quad
+ 3s>1+\phi_+,\quad 2s>\phi_+,\\
+ 0.93s_+(3)<\phi_-,\qquad 2+\phi_+<4 .
+\end{gather*}
+As additional checks use \eqref{eq:box} on the rows
+$s(1,1,1),s(2,0,0),s(0,2,0)$ with box radius $\phi_+$,
+and on $(1,1,0),(1,0,1),(0,1,1)$ divided by two with box radius
+one. The coefficient bounds are $(1,1,1)$ and $(3,3,3)$.
+For the first lattice exclude simultaneous strict inequalities
+$\|x\|_\infty<\phi_+$ and $\|x\|_1<1+\phi_+$ off zero. For the
+second exclude $\max_{i<j}(|x_i|+|x_j|)<1$ off zero.
+Finally, for each row of Table~\ref{tab:round}, replacing $\pi$
+by $\pi_-$ in the cone row, the rational comparison is
+\[
+       d(1+\eta_0/R)^3>\bar b(1+\eta_0/r)^3 .
+\]
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+
+\bibitem{Aliev}
+A.~Aliev,
+\emph{On the packing density bound in 3-space},
+preprint, arXiv:2212.14839 (2022).
+\doi{10.48550/arXiv.2212.14839}.
+
+\bibitem{BetkeHenk}
+U.~Betke and M.~Henk,
+\emph{Densest lattice packings of 3-polytopes},
+Comput. Geom. \textbf{16} (2000), no.~3, 157--186.
+\doi{10.1016/S0925-7721(00)00007-9}.
+Erratum by M.~Henk, Comput. Geom. \textbf{119} (2024), 102076.
+
+\bibitem{BezdekKuperberg}
+A.~Bezdek and W.~Kuperberg,
+\emph{Dense packing of space with various convex solids},
+in \emph{Geometry---Intuitive, Discrete, and Convex},
+Bolyai Soc. Math. Stud., vol.~24, Springer, Berlin, 2013, pp.~65--90.
+
+\bibitem{Chalk}
+J.~H.~H. Chalk,
+\emph{On the frustrum of a sphere},
+Ann. of Math. (2) \textbf{52} (1950), no.~1, 199--216.
+\doi{10.2307/1969519}.
+
+\bibitem{DostertVallentin}
+M.~Dostert and F.~Vallentin,
+\emph{New dense superball packings in three dimensions},
+Adv. Geom. \textbf{20} (2020), no.~4, 473--482.
+\doi{10.1515/advgeom-2020-0002}.
+
+\bibitem{Fejes1948}
+L.~Fejes T\'oth,
+\emph{On the densest packing of convex domains},
+Nederl. Akad. Wetensch., Proc. \textbf{51} (1948), 544--547.
+
+\bibitem{Fejes}
+L.~Fejes T\'oth,
+\emph{Some packing and covering theorems},
+Acta Sci. Math. (Szeged) \textbf{12} (1950), Pars A, 62--67.
+
+\bibitem{Gardner}
+M.~Gardner,
+\emph{The Colossal Book of Mathematics},
+W.~W. Norton, New York, 2001.
+
+\bibitem{Gauss}
+C.~F. Gauss,
+\emph{Untersuchungen \"uber die Eigenschaften der positiven
+tern\"aren quadratischen Formen von Ludwig August Seeber},
+G\"ottingische gelehrte Anzeigen (1831), 1065--1077.
+Reprinted in \emph{Werke}, vol.~II, 188--196.
+
+\bibitem{Hales}
+T.~C. Hales,
+\emph{A proof of the Kepler conjecture},
+Ann. of Math. (2) \textbf{162} (2005), no.~3, 1065--1185.
+
+\bibitem{Hlawka}
+E.~Hlawka,
+\emph{Zur Geometrie der Zahlen},
+Math. Z. \textbf{49} (1943), 285--312.
+
+\bibitem{Jiao}
+Y.~Jiao, F.~H. Stillinger and S.~Torquato,
+\emph{Optimal packings of superballs},
+Phys. Rev. E \textbf{79} (2009), no.~4, 041309, 12~pp.
+\doi{10.1103/PhysRevE.79.041309}.
+Erratum, Phys. Rev. E \textbf{84} (2011), no.~6, 069902.
+
+\bibitem{Kallus}
+Y.~Kallus,
+\emph{The 3-ball is a local pessimum for packing},
+Adv. Math. \textbf{264} (2014), 355--370.
+\doi{10.1016/j.aim.2014.07.015}.
+
+\bibitem{Kuperberg}
+G.~Kuperberg and W.~Kuperberg,
+\emph{Double-lattice packings of convex bodies in the plane},
+Discrete Comput. Geom. \textbf{5} (1990), 389--397.
+\doi{10.1007/BF02187800}.
+
+\bibitem{Mahler}
+K.~Mahler,
+\emph{On the minimum determinant and the circumscribed hexagons
+of a convex domain},
+Nederl. Akad. Wetensch., Proc. \textbf{50} (1947), 692--703.
+
+\bibitem{Minkowski}
+H.~Minkowski,
+\emph{Dichteste gitterf\"ormige Lagerung kongruenter K\"orper},
+Nachr. Ges. Wiss. G\"ottingen Math.-Phys. Kl. (1904), 311--355.
+
+\bibitem{Ni}
+R.~Ni, A.~P. Gantapara, J.~de Graaf, R.~van Roij and M.~Dijkstra,
+\emph{Phase diagram of colloidal hard superballs: from cubes via
+spheres to octahedra},
+Soft Matter \textbf{8} (2012), 8826--8834.
+\doi{10.1039/C2SM25813G}.
+
+\bibitem{Reinhardt}
+K.~Reinhardt,
+\emph{\"Uber die dichteste gitterf\"ormige Lagerung kongruenter
+Bereiche in der Ebene und eine besondere Art konvexer Kurven},
+Abh. Math. Sem. Univ. Hamburg \textbf{10} (1934), 216--230.
+
+\bibitem{Schneider}
+R.~Schneider,
+\emph{Convex Bodies: The Brunn--Minkowski Theory},
+2nd expanded ed., Encyclopedia of Mathematics and its Applications,
+vol.~151, Cambridge University Press, Cambridge, 2014.
+
+\bibitem{Smith}
+E.~H. Smith,
+\emph{A new packing density bound in 3-space},
+Discrete Comput. Geom. \textbf{34} (2005), no.~3, 537--544.
+\doi{10.1007/s00454-005-1178-y}.
+
+\bibitem{Tammela}
+P.~P. Tammela,
+\emph{An estimate of the critical determinant of a two-dimensional
+convex symmetric domain} (Russian),
+Izv. Vys\v{s}. U\v{c}ebn. Zaved. Mat. (1970), no.~12, 103--107.
+
+\bibitem{Whitworth}
+J.~V. Whitworth,
+\emph{The critical lattices of the double cone},
+Proc. London Math. Soc. (2) \textbf{53} (1951), 422--443.
+
+\bibitem{Xue}
+F.~Xue,
+\emph{A proof of the Reinhardt conjecture},
+preprint, \href{https://doi.org/10.48550/arXiv.2611.21470}{arXiv:2611.21470}
+(2026).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,169 @@
+{
+  "title": "Lattice packing in three dimensions by sections and tilted layers",
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "publisher": "Zenodo",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "name": "Peng, Qian",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "name": "Wu, Peiwei",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "name": "Peng, Qian",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "<p>Every centrally symmetric convex body in three dimensions admits a lattice packing of density at least 500/(471&radic;3), greater than 0.61289, by a self-contained argument using only the elementary planar bound &radic;3/2; combining the same directional inequality with Tammela's planar lower bound improves this to 0.621. In isotropic position, a covering condition on a planar lattice torus forces a lower bound on the area of a parallel section. A single-crossing comparison of second moments converts it into a bound on central section area in terms of support height. A quadratic weight in the great-circle transform then gives the universal estimate.</p><p>The sharp lower bound &pi;/&radic;18 holds for symmetric bodies of revolution whose squared radius is concave in squared height and for both coordinate and axial three-dimensional &#8467;<sub>p</sub> balls over the full range from one to infinity. Equality in these families and their invertible affine images characterizes ellipsoids. The constructions use a tilted face-centered cubic lattice, log-concavity of normalized volumes, and explicit cyclic and staggered bases.</p><p>Half-turns give congruent packings of half-bodies, including right circular cones at density &pi;/4 (and &pi;&radic;6/9 via Whitworth's critical lattice). Four families of outer parallel bodies exceed the ball bound. Cutting a narrow latitude band from the ball shows that no finite collection of lattice selection rules with nonsingular limiting bases attains the ball bound on all nearby normalized symmetric bodies of revolution.</p>",
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    },
+    {
+      "id": "mit"
+    }
+  ],
+  "subjects": [
+    {
+      "subject": "Lattice packing"
+    },
+    {
+      "subject": "Critical determinant"
+    },
+    {
+      "subject": "Centrally symmetric convex bodies"
+    },
+    {
+      "subject": "Bodies of revolution"
+    },
+    {
+      "subject": "Superballs"
+    },
+    {
+      "subject": "Ulam's packing conjecture"
+    },
+    {
+      "subject": "52C17"
+    },
+    {
+      "subject": "52A15"
+    },
+    {
+      "subject": "11H31"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s00454-005-1178-y",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      }
+    },
+    {
+      "identifier": "10.48550/arXiv.2212.14839",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      }
+    },
+    {
+      "identifier": "10.1016/j.aim.2014.07.015",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      }
+    },
+    {
+      "identifier": "10.1016/S0925-7721(00)00007-9",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      }
+    },
+    {
+      "identifier": "10.1103/PhysRevE.79.041309",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      }
+    },
+    {
+      "identifier": "10.1007/BF02187800",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      }
+    },
+    {
+      "identifier": "10.1515/advgeom-2020-0002",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      }
+    },
+    {
+      "identifier": "10.2307/1969519",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      }
+    },
+    {
+      "identifier": "10.1039/C2SM25813G",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      }
+    }
+  ]
+}
